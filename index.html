@@ -583,8 +583,29 @@
     .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; animation: fadeUp .7s .4s ease both; flex-wrap: wrap; }
     .stat-val { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.85rem; font-weight: 800; color: var(--teal); }
     .stat-lbl { font-size: .85rem; color: var(--muted); margin-top: .1rem; }
-    .hero-visual { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); z-index: 1; animation: floatCard 4s ease-in-out infinite; }
-    @keyframes floatCard { 0%,100% { transform: translateY(-50%) translateY(0) } 50% { transform: translateY(-50%) translateY(-16px) } }
+    .hero-visual { position: absolute; right: 6%; top: 50%; transform: translateY(-44%); z-index: 1; width: 440px; height: 560px; }
+    @keyframes floatCard { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+    .hero-portrait { position: absolute; inset: 0; margin: 0; }
+    .hero-portrait-ring { position: absolute; left: 50%; bottom: 0; width: 420px; height: 420px; transform: translateX(-50%); border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, rgba(0,200,160,.45) 0%, rgba(0,200,160,.16) 50%, rgba(0,200,160,.04) 72%, transparent 73%);
+      box-shadow: inset 0 0 0 2px rgba(0,200,160,.35), 0 0 80px rgba(0,200,160,.15); }
+    .hero-portrait picture { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 410px; display: block;
+      -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
+    .hero-portrait img { width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,.45)); }
+    .hero-portrait figcaption { position: absolute; right: -34px; bottom: 34px; background: rgba(13,27,42,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(0,200,160,.35); border-radius: 14px; padding: .6rem .9rem; font-size: .78rem; line-height: 1.35; color: var(--muted); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .hero-portrait figcaption strong { display: block; color: var(--white); font-size: .9rem; }
+    .hero-portrait figcaption .hp-star { color: var(--amber); }
+    .hero-visual .excel-card { position: absolute; left: -230px; bottom: -6px; width: 250px; z-index: 2; animation: floatCard 4s ease-in-out infinite; }
+    .hero-trainer-mobile { display: none; }
+    @media (max-width: 1320px) { .hero-visual .excel-card { display: none; } }
+    @media (max-width: 1240px) { .hero-content { max-width: 58%; } .hero-visual { right: 3%; width: 360px; height: 480px; } .hero-portrait-ring { width: 340px; height: 340px; } .hero-portrait picture { width: 330px; } .hero-portrait figcaption { right: -10px; } }
+    @media (max-width: 960px) {
+      .hero-trainer-mobile { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.2rem; }
+      .hero-trainer-mobile .portrait { width: 58px; height: 58px; flex-shrink: 0; }
+      .hero-trainer-mobile span { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+      .hero-trainer-mobile strong { color: var(--white); display: block; font-size: .92rem; }
+    }
     .excel-card { width: 310px; background: var(--card-bg); border: 1px solid rgba(0,200,160,.2); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
     .excel-header { background: linear-gradient(90deg,#1d6f42,#2a9d5c); padding: .7rem 1rem; display: flex; align-items: center; gap: .6rem; font-size: .82rem; font-weight: 600; }
     .excel-body { padding: 1rem; }
@@ -1327,6 +1348,7 @@
       <span class="of-badge of-badge-qualiopi"><svg class="of-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><polyline points="8.2 14.3 7 22 12 19.2 17 22 15.8 14.3"/></svg> Certification ENI RS7536 incluse</span>
       <span class="of-badge of-badge-formation"><svg class="of-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> 100 % distanciel · 14 à 21 h</span>
     </div>
+    <div class="hero-trainer-mobile"><picture class="portrait"><source srcset="images/fathi-bendjebbour-formateur-excel.webp" type="image/webp" /><img src="images/fathi-bendjebbour-formateur-excel.png" alt="Fathi Bendjebbour, formateur Excel" width="58" height="58" decoding="async" /></picture><span><strong>Fathi Bendjebbour</strong>Votre formateur Excel certifié ENI</span></div>
     <div class="badge">Sessions ouvertes · démarrage sous 14 jours</div>
     <h1><span class="accent">Formation Excel</span> à distance<br/>et <span class="amber">certification ENI RS7536</span></h1>
     <p class="hero-sub">Excel, des bases aux fonctions avancées, <strong style="color:var(--teal)">100 % à distance</strong>, en individuel ou en petit groupe de 6 maximum. Un formateur dédié, un rythme calé sur votre emploi du temps, et une <strong style="color:var(--teal)">certification reconnue par l’État</strong> à la clé.</p>
@@ -1350,6 +1372,14 @@
     </div>
   </div>
   <div class="hero-visual">
+    <figure class="hero-portrait">
+      <div class="hero-portrait-ring" aria-hidden="true"></div>
+      <picture>
+        <source srcset="images/fathi-bendjebbour-formateur-excel-hero.webp" type="image/webp" />
+        <img src="images/fathi-bendjebbour-formateur-excel-hero.png" alt="Fathi Bendjebbour, formateur Excel certifié ENI et fondateur de Mentor Numerik" width="410" height="486" fetchpriority="high" decoding="async" />
+      </picture>
+      <figcaption><strong>Fathi Bendjebbour</strong>Votre formateur Excel · certifié ENI<br/><span class="hp-star">★★★★★</span> 5/5 sur Google</figcaption>
+    </figure>
     <div class="excel-card">
       <div class="excel-header">📊 Classeur_Formation.xlsx</div>
       <div class="excel-body">
