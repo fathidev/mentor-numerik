@@ -137,9 +137,12 @@
     .footer-copy p { font-size: .8rem; color: var(--muted); }
     .footer-copy a { color: var(--teal); text-decoration: none; }
     input:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -159,7 +162,7 @@
   <div class="page-ref">Réf. QST-INSC · Version 1.0 · Juillet 2026</div>
 </header>
 
-<main class="form-wrap">
+<main id="contenu" tabindex="-1" class="form-wrap">
   <form id="qform" novalidate>
 
     <div class="form-card">

@@ -31,13 +31,14 @@
     "headline": "Macro VBA : nettoyer une liste de contacts en 1 clic",
     "description": "Une macro VBA de 20 lignes pour nettoyer une liste de contacts Excel : noms en majuscules, prénoms corrigés, emails en minuscules, espaces supprimés.",
     "datePublished": "2026-10-18",
+    "dateModified": "2026-10-18",
     "inLanguage": "fr-FR",
     "author": {
       "@type": "Person",
       "name": "Fathi Bendjebbour"
     },
     "publisher": {
-      "@id": "https://www.mentor-numerik.fr/#organization",
+      "@id": "https://www.mentor-numerik.fr/#organisation",
       "@type": "Organization",
       "name": "Mentor Numerik",
       "logo": {
@@ -57,6 +58,32 @@
       "contentUrl": "https://www.youtube.com/watch?v=dYIxRPa0XZc"
     }
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://www.mentor-numerik.fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://www.mentor-numerik.fr/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Macro VBA : nettoyer une liste de contacts en 1 clic",
+      "item": "https://www.mentor-numerik.fr/blog/macro-vba-nettoyer-liste-contacts-excel.html"
+    }
+  ]
+}
   </script>
   <!-- Polices auto-hébergées : aucun appel aux serveurs Google, aucune IP transmise (RGPD) -->
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -333,9 +360,12 @@
     .formula.vba .s { color: var(--amber); font-weight: 600; }
     .sp { color: var(--amber); font-weight: 700; }
     .mono { font-family: "Courier New", monospace; }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="top-reassurance">
   <span>🏅 Organisme de formation certifié <strong>Qualiopi</strong></span>
   <div class="sep tr-hide-mobile"></div>
@@ -362,6 +392,7 @@
   </ul>
 </nav>
 
+<main id="contenu" tabindex="-1">
 <header class="article-hero">
   <div class="article-hero-bg"></div>
   <div class="article-hero-content">
@@ -606,6 +637,7 @@ Next i</code></div>
 
   </div>
 </article>
+</main>
 
 <footer>
   <div class="footer-main">

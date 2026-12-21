@@ -1,0 +1,42 @@
+# Mentor Numerik
+
+> Organisme de formation certifié Qualiopi (actions de formation, certificat QUA008921) et centre agréé Éditions ENI. Formations Excel 100 % à distance, en visioconférence, en individuel ou en groupe de 6 apprenants maximum, avec la certification ENI RS7536 incluse. Formations éligibles au CPF, partout en France.
+
+Formateur : Fathi Bendjebbour, formateur Excel certifié ENI.
+Contact : 06 47 39 22 84 · contact@mentor-numerik.fr
+NDA 11 94 1216 294 (préfecture d'Île-de-France) · SIREN 790 056 626
+
+## Formations
+
+- [Excel Opérationnel – Certification ENI RS7536](https://www.mentor-numerik.fr/#formations) : 14 heures en visioconférence, pour débutants et faux débutants. Créer, mettre en forme, imprimer et partager des tableaux et graphiques.
+- [Excel Avancé – Certification ENI RS7536](https://www.mentor-numerik.fr/#formations) : 21 heures en visioconférence. Fonctions de recherche, SI imbriqués, SOMME.SI.ENS, tableaux croisés dynamiques et tableaux de bord.
+- [La certification ENI RS7536](https://www.mentor-numerik.fr/#certification) : certification enregistrée au Répertoire Spécifique de France Compétences, épreuve en ligne e-surveillée.
+- [Déroulé de la formation](https://www.mentor-numerik.fr/#process) : quiz de positionnement, classes virtuelles, entraînement, épreuve.
+
+## Financement
+
+- [CPF, OPCO, France Travail, plan de formation](https://www.mentor-numerik.fr/#financement) : tarifs de 900 € à 2 200 € selon le parcours et le format, reste à charge CPF dès 150 €.
+- [Questions fréquentes](https://www.mentor-numerik.fr/#faq)
+
+## Inscription
+
+- [Préinscription et test de niveau](https://www.mentor-numerik.fr/questionnaire.html)
+- [Contact](https://www.mentor-numerik.fr/#contact)
+
+## Blog Excel
+
+- [Tous les articles](https://www.mentor-numerik.fr/blog.html)
+- [Calculer les jours ouvrés dans Excel : fériés et samedi](https://www.mentor-numerik.fr/blog/calculer-jours-ouvres-excel-feries-samedi.html)
+- [Macro VBA Excel : nettoyer une liste de contacts en 1 clic](https://www.mentor-numerik.fr/blog/macro-vba-nettoyer-liste-contacts-excel.html)
+- [Première macro VBA Excel : automatiser un statut de stock](https://www.mentor-numerik.fr/blog/initiation-macro-vba-excel-statut-stock.html)
+- [Raccourcis clavier Excel : les 15 essentiels](https://www.mentor-numerik.fr/blog/raccourcis-clavier-excel.html)
+- [Calculer une progression en pourcentage dans Excel](https://www.mentor-numerik.fr/blog/calculer-progression-pourcentage-excel.html)
+- [Fonctions texte Excel : nettoyer et découper vos données](https://www.mentor-numerik.fr/blog/fonctions-texte-excel-guide.html)
+- [Formats de données Excel](https://www.mentor-numerik.fr/blog/formats-donnees-excel.html)
+- [Tableau croisé dynamique Excel : le tutoriel en 4 étapes](https://www.mentor-numerik.fr/blog/tableaux-croises-dynamiques-excel.html)
+- [RECHERCHEV Excel : le guide simple](https://www.mentor-numerik.fr/blog/recherchev-excel-guide.html)
+
+## Optional
+
+- [Mentions légales](https://www.mentor-numerik.fr/mentions-legales.html)
+- [Chaîne YouTube](https://www.youtube.com/@mentornumerik)

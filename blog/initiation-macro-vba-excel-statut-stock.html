@@ -17,9 +17,10 @@
   <meta property="og:title" content="Votre première macro VBA : mettre à jour un statut de stock automatiquement" />
   <meta property="og:description" content="Les 8 bases de VBA pour écrire votre première macro Excel utile, avec une étude de cas à télécharger et la correction en vidéo. Par Mentor Numerik." />
   <meta property="og:url" content="https://www.mentor-numerik.fr/blog/initiation-macro-vba-excel-statut-stock.html" />
-  <meta property="og:image" content="https://www.mentor-numerik.fr/images/logo-mentor.png" />
+  <meta property="og:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
   <meta property="og:site_name" content="Mentor Numerik" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
   <!-- Données structurées : article + vidéo -->
   <script type="application/ld+json">
   {
@@ -28,9 +29,10 @@
     "headline": "Votre première macro VBA : mettre à jour un statut de stock automatiquement",
     "description": "Les 8 bases de VBA pour créer votre première macro Excel : variables, boucle, condition, couleurs et date de mise à jour.",
     "datePublished": "2026-09-20",
+    "dateModified": "2026-09-20",
     "inLanguage": "fr-FR",
     "author": { "@type": "Person", "name": "Fathi Bendjebbour" },
-    "publisher": { "@id": "https://www.mentor-numerik.fr/#organization", "@type": "Organization", "name": "Mentor Numerik", "logo": { "@type": "ImageObject", "url": "https://www.mentor-numerik.fr/images/logo-mentor.png" } },
+    "publisher": { "@id": "https://www.mentor-numerik.fr/#organisation", "@type": "Organization", "name": "Mentor Numerik", "logo": { "@type": "ImageObject", "url": "https://www.mentor-numerik.fr/images/logo-mentor.png" } },
     "mainEntityOfPage": "https://www.mentor-numerik.fr/blog/initiation-macro-vba-excel-statut-stock.html",
     "image": "https://www.mentor-numerik.fr/images/logo-mentor.png",
     "video": {
@@ -43,6 +45,32 @@
       "contentUrl": "https://www.youtube.com/watch?v=0TYLXOaS25g"
     }
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://www.mentor-numerik.fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://www.mentor-numerik.fr/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Votre première macro VBA : mettre à jour un statut de stock automatiquement",
+      "item": "https://www.mentor-numerik.fr/blog/initiation-macro-vba-excel-statut-stock.html"
+    }
+  ]
+}
   </script>
   <!-- Polices auto-hébergées : aucun appel aux serveurs Google, aucune IP transmise (RGPD) -->
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -313,9 +341,12 @@
     .video-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.05rem; max-width: 440px; line-height: 1.35; }
     .video-note { font-size: .78rem; color: var(--muted); }
     @media (max-width: 600px) { .video-title { font-size: .92rem; } .video-play { width: 58px; height: 58px; } }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="top-reassurance">
   <span>🏅 Organisme de formation certifié <strong>Qualiopi</strong></span>
   <div class="sep tr-hide-mobile"></div>
@@ -342,6 +373,7 @@
   </ul>
 </nav>
 
+<main id="contenu" tabindex="-1">
 <header class="article-hero">
   <div class="article-hero-bg"></div>
   <div class="article-hero-content">
@@ -623,6 +655,7 @@ ws.Cells(i, 4).Interior.Color = RGB(255, 199, 206)   <span class="c">' rouge cla
 
   </div>
 </article>
+</main>
 
 <footer>
   <div class="footer-main">

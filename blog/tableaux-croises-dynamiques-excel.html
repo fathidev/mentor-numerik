@@ -15,9 +15,10 @@
   <meta property="og:title" content="Tableau croisé dynamique Excel : le tutoriel simple en 4 étapes" />
   <meta property="og:description" content="Préparation des données, les 4 zones, segments et actualisation : analysez 5 000 lignes en 10 secondes. Par Mentor Numerik, centre agréé ENI." />
   <meta property="og:url" content="https://www.mentor-numerik.fr/blog/tableaux-croises-dynamiques-excel.html" />
-  <meta property="og:image" content="https://www.mentor-numerik.fr/images/logo-mentor.png" />
+  <meta property="og:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
   <meta property="og:site_name" content="Mentor Numerik" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
   <!-- Polices auto-hébergées : aucun appel aux serveurs Google, aucune IP transmise (RGPD) -->
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -222,6 +223,8 @@
       article { padding: .5rem 4% 2.5rem; }
       .footer-main { flex-direction: column; align-items: flex-start; }
     }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
   </style>
   <script type="application/ld+json">
 {
@@ -229,7 +232,7 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.mentor-numerik.fr/#organization",
+      "@id": "https://www.mentor-numerik.fr/#organisation",
       "name": "Mentor Numerik",
       "url": "https://www.mentor-numerik.fr/",
       "logo": "https://www.mentor-numerik.fr/images/logo-mentor.png",
@@ -258,11 +261,11 @@
         "jobTitle": "Formateur Excel certifié ENI",
         "image": "https://www.mentor-numerik.fr/images/fathi-bendjebbour-formateur-excel.png",
         "worksFor": {
-          "@id": "https://www.mentor-numerik.fr/#organization"
+          "@id": "https://www.mentor-numerik.fr/#organisation"
         }
       },
       "publisher": {
-        "@id": "https://www.mentor-numerik.fr/#organization"
+        "@id": "https://www.mentor-numerik.fr/#organisation"
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -304,6 +307,7 @@
   </script>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="top-reassurance">
   <span>🏅 Organisme de formation certifié <strong>Qualiopi</strong></span>
   <div class="sep tr-hide-mobile"></div>
@@ -330,6 +334,7 @@
   </ul>
 </nav>
 
+<main id="contenu" tabindex="-1">
 <header class="article-hero">
   <div class="article-hero-bg"></div>
   <div class="article-hero-content">
@@ -454,6 +459,7 @@
 
   </div>
 </article>
+</main>
 
 <footer>
   <div class="footer-main">

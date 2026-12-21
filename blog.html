@@ -8,7 +8,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog Excel : astuces, formules et certification ENI | Mentor Numerik</title>
-  <meta name="description" content="Astuces Excel gratuites : macros VBA, nettoyage de listes, raccourcis clavier, RECHERCHEV, tableaux croisés dynamiques, formats de données. Préparation à la certification ENI RS7536 par Mentor Numerik, organisme certifié Qualiopi." />
+  <meta name="description" content="Astuces Excel gratuites : macros VBA, RECHERCHEV, tableaux croisés dynamiques, raccourcis. Par Mentor Numerik, centre agréé ENI et certifié Qualiopi." />
   <meta name="keywords" content="astuces Excel, blog Excel, macro VBA Excel, initiation VBA, nettoyer liste Excel, fonctions texte VBA, raccourcis clavier Excel, RECHERCHEV, tableau croisé dynamique, certification ENI RS7536, formation Excel CPF" />
   <meta name="author" content="Fathi Bendjebbour – Mentor Numerik" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -19,9 +19,10 @@
   <meta property="og:title" content="Blog Excel : astuces, formules et certification ENI" />
   <meta property="og:description" content="Raccourcis clavier, RECHERCHEV, tableaux croisés dynamiques, formats de données : des articles courts et concrets pour progresser sur Excel." />
   <meta property="og:url" content="https://www.mentor-numerik.fr/blog.html" />
-  <meta property="og:image" content="https://www.mentor-numerik.fr/images/logo-mentor.png" />
+  <meta property="og:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
   <meta property="og:site_name" content="Mentor Numerik" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
   <meta name="twitter:title" content="Blog Excel : astuces, formules et certification ENI" />
   <meta name="twitter:description" content="Raccourcis clavier, RECHERCHEV, tableaux croisés dynamiques : des articles courts et concrets pour progresser sur Excel." />
 
@@ -32,7 +33,7 @@
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://www.mentor-numerik.fr/#organization",
+        "@id": "https://www.mentor-numerik.fr/#organisation",
         "name": "Mentor Numerik",
         "url": "https://www.mentor-numerik.fr/",
         "logo": "https://www.mentor-numerik.fr/images/logo-mentor.png",
@@ -48,7 +49,7 @@
         "description": "Astuces Excel, préparation à la certification ENI RS7536 et conseils de financement de formation.",
         "url": "https://www.mentor-numerik.fr/blog.html",
         "inLanguage": "fr-FR",
-        "publisher": { "@id": "https://www.mentor-numerik.fr/#organization" }
+        "publisher": { "@id": "https://www.mentor-numerik.fr/#organisation" }
       },
       {
         "@type": "ItemList",
@@ -260,9 +261,12 @@
       .blog-cta { margin: 2rem 4% 4rem; padding: 1.8rem 1.5rem; }
       .footer-main { flex-direction: column; align-items: flex-start; }
     }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="top-reassurance">
   <span>🏅 Organisme de formation certifié <strong>Qualiopi</strong></span>
   <div class="sep tr-hide-mobile"></div>
@@ -301,7 +305,7 @@
   </div>
 </header>
 
-<main class="blog-list">
+<main id="contenu" tabindex="-1" class="blog-list">
   <div class="blog-grid">
 
     <!-- ARTICLE 9 -->
