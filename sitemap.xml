@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Sitemap Mentor Numerik — à déposer à la racine : https://www.mentor-numerik.fr/sitemap.xml
-  Mettre à jour <lastmod> à chaque modification réelle d'une page.
-  Ajouter une entrée <url> pour chaque nouvel article de blog publié.
+  Mettre à jour <lastmod>2026-12-26<url> pour chaque nouvel article de blog publié.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
     <loc>https://www.mentor-numerik.fr/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -23,69 +22,69 @@
   <!-- Articles du blog : du plus récent au plus ancien -->
   <url>
     <loc>https://www.mentor-numerik.fr/blog/calculer-jours-ouvres-excel-feries-samedi.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.mentor-numerik.fr/blog/macro-vba-nettoyer-liste-contacts-excel.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog/initiation-macro-vba-excel-statut-stock.html</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog/raccourcis-clavier-excel.html</loc>
-    <lastmod>2026-08-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog/calculer-progression-pourcentage-excel.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog/fonctions-texte-excel-guide.html</loc>
-    <lastmod>2026-07-26</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog/formats-donnees-excel.html</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog/tableaux-croises-dynamiques-excel.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/blog/recherchev-excel-guide.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.mentor-numerik.fr/mentions-legales.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>

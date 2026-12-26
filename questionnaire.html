@@ -63,7 +63,7 @@
     .sec-head h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.15rem; font-weight: 700; }
     .sec-note { font-size: .85rem; color: var(--muted); margin-bottom: .8rem; line-height: 1.6; }
 
-    label.q { display: block; font-weight: 600; font-size: .92rem; margin: 1.1rem 0 .5rem; font-family: "Plus Jakarta Sans", sans-serif; }
+    label.q, div.q { display: block; font-weight: 600; font-size: .92rem; margin: 1.1rem 0 .5rem; font-family: "Plus Jakarta Sans", sans-serif; }
     .req { color: var(--teal); }
     input[type=text], input[type=email], input[type=tel], input[type=date], textarea, select {
       width: 100%; padding: .75rem .9rem; border: 1.5px solid rgba(255,255,255,.12); border-radius: 12px;
@@ -95,7 +95,7 @@
     /* Bloc handicap */
     .handicap-card::before { background: linear-gradient(90deg, var(--amber), #d4891b); }
     .pledge { background: rgba(245,166,35,.08); border: 1px solid rgba(245,166,35,.3); border-radius: 14px; padding: 1rem 1.2rem; margin: .8rem 0 .4rem; }
-    .pledge-tag { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: .45rem; }
+    .pledge-tag { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: .45rem; }
     .pledge p { font-size: .86rem; color: var(--muted); line-height: 1.65; }
     .pledge .contact { margin-top: .55rem; color: rgba(255,255,255,.92); }
     .pledge .contact strong { color: var(--amber); }
@@ -136,7 +136,7 @@
     .footer-copy { padding: .8rem 5% 1.2rem; }
     .footer-copy p { font-size: .8rem; color: var(--muted); }
     .footer-copy a { color: var(--teal); text-decoration: none; }
-    input:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
     .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
     .skip-link:focus { top: 1rem; }
   </style>
@@ -193,8 +193,8 @@
 
     <div class="form-card">
       <div class="sec-head"><span class="sec-num">02</span><h2>Votre situation actuelle</h2></div>
-      <label class="q">Quelle est votre situation professionnelle ? <span class="req">*</span></label>
-      <div class="opts" data-group="situation" data-required="1">
+      <div class="q" id="q-situation">Quelle est votre situation professionnelle ? <span class="req">*</span></div>
+      <div class="opts" role="radiogroup" aria-labelledby="q-situation" aria-required="true" data-group="situation" data-required="1">
         <label class="opt"><input type="radio" name="situation" value="Salarié(e)">Salarié(e)</label>
         <label class="opt"><input type="radio" name="situation" value="Demandeur d'emploi">Demandeur d'emploi</label>
         <label class="opt"><input type="radio" name="situation" value="Indépendant / freelance">Indépendant / freelance</label>
@@ -205,8 +205,8 @@
         <div><label class="q" for="f-poste">Poste occupé ou dernier poste</label><input type="text" id="f-poste" /></div>
         <div><label class="q" for="f-secteur">Secteur d'activité</label><input type="text" id="f-secteur" /></div>
       </div>
-      <label class="q">Quel est votre niveau de formation le plus élevé ?</label>
-      <div class="opts" data-group="niveau-etudes">
+      <div class="q" id="q-niveau-etudes">Quel est votre niveau de formation le plus élevé ?</div>
+      <div class="opts" role="radiogroup" aria-labelledby="q-niveau-etudes" data-group="niveau-etudes">
         <label class="opt"><input type="radio" name="niveau-etudes" value="Sans diplôme">Sans diplôme</label>
         <label class="opt"><input type="radio" name="niveau-etudes" value="CAP / BEP">CAP / BEP</label>
         <label class="opt"><input type="radio" name="niveau-etudes" value="Bac">Bac</label>
@@ -217,8 +217,8 @@
 
     <div class="form-card">
       <div class="sec-head"><span class="sec-num">03</span><h2>Votre projet et vos objectifs</h2></div>
-      <label class="q">Pourquoi souhaitez-vous suivre cette formation ?</label>
-      <div class="opts" data-group="objectifs" data-multi="1">
+      <div class="q" id="q-objectifs">Pourquoi souhaitez-vous suivre cette formation ?</div>
+      <div class="opts" role="group" aria-labelledby="q-objectifs" data-group="objectifs" data-multi="1">
         <label class="opt"><input type="checkbox" value="Évolution professionnelle">Évolution professionnelle</label>
         <label class="opt"><input type="checkbox" value="Reconversion">Reconversion</label>
         <label class="opt"><input type="checkbox" value="Montée en compétences">Montée en compétences</label>
@@ -233,8 +233,8 @@
     <div class="form-card">
       <div class="sec-head"><span class="sec-num">04</span><h2>Votre niveau de départ</h2></div>
       <p class="sec-note">Ces informations nous servent à vérifier les prérequis et à positionner votre parcours. Il n'y a pas de bonne ou de mauvaise réponse.</p>
-      <label class="q">Comment évaluez-vous votre niveau dans le domaine visé ? <span class="req">*</span></label>
-      <div class="opts" data-group="niveau" data-required="1">
+      <div class="q" id="q-niveau">Comment évaluez-vous votre niveau dans le domaine visé ? <span class="req">*</span></div>
+      <div class="opts" role="radiogroup" aria-labelledby="q-niveau" aria-required="true" data-group="niveau" data-required="1">
         <label class="opt"><input type="radio" name="niveau" value="Débutant">Débutant</label>
         <label class="opt"><input type="radio" name="niveau" value="Notions de base">Notions de base</label>
         <label class="opt"><input type="radio" name="niveau" value="Intermédiaire">Intermédiaire</label>
@@ -242,8 +242,8 @@
       </div>
       <label class="q" for="f-experience">Avez-vous déjà suivi une formation ou une expérience dans ce domaine ?</label>
       <textarea id="f-experience" placeholder="Précisez si oui."></textarea>
-      <label class="q">Disposez-vous d'un ordinateur et d'une connexion internet adaptés (formations à distance) ?</label>
-      <div class="opts" data-group="materiel">
+      <div class="q" id="q-materiel">Disposez-vous d'un ordinateur et d'une connexion internet adaptés (formations à distance) ?</div>
+      <div class="opts" role="radiogroup" aria-labelledby="q-materiel" data-group="materiel">
         <label class="opt"><input type="radio" name="materiel" value="Oui">Oui</label>
         <label class="opt"><input type="radio" name="materiel" value="Non">Non</label>
         <label class="opt"><input type="radio" name="materiel" value="En partie">En partie</label>
@@ -251,8 +251,8 @@
     </div>
 
     <div class="form-card">
-      <div class="sec-head"><span class="sec-num">05</span><h2>Financement envisagé</h2></div>
-      <div class="opts" data-group="financement" data-multi="1">
+      <div class="sec-head"><span class="sec-num">05</span><h2 id="q-financement">Financement envisagé</h2></div>
+      <div class="opts" role="group" aria-labelledby="q-financement" data-group="financement" data-multi="1">
         <label class="opt"><input type="checkbox" value="CPF (Mon Compte Formation)">CPF (Mon Compte Formation)</label>
         <label class="opt"><input type="checkbox" value="France Travail">France Travail</label>
         <label class="opt"><input type="checkbox" value="OPCO / entreprise">OPCO / entreprise</label>
@@ -268,16 +268,16 @@
         <p>Nos formations sont ouvertes à toutes et à tous. Si vous êtes en situation de handicap ou rencontrez des difficultés particulières, nous étudions avec vous les adaptations possibles : rythme, supports, modalités d'évaluation, environnement de travail. Réseau AGEFIPH, MDPH, CAP EMPLOI, APAJH. Ces informations restent strictement confidentielles.</p>
         <p class="contact"><strong>Référent handicap :</strong> Fathi BENDJEBBOUR · 06 47 39 22 84 · contact@mentor-numerik.fr</p>
       </div>
-      <label class="q">Êtes-vous en situation de handicap ou avez-vous des besoins spécifiques (santé, mobilité, apprentissage…) ? <span class="req">*</span></label>
-      <div class="opts col" data-group="handicap" data-required="1">
+      <div class="q" id="q-handicap">Êtes-vous en situation de handicap ou avez-vous des besoins spécifiques (santé, mobilité, apprentissage…) ? <span class="req">*</span></div>
+      <div class="opts col" role="radiogroup" aria-labelledby="q-handicap" aria-required="true" data-group="handicap" data-required="1">
         <label class="opt"><input type="radio" name="handicap" value="Oui">Oui</label>
         <label class="opt"><input type="radio" name="handicap" value="Non">Non</label>
         <label class="opt"><input type="radio" name="handicap" value="Je préfère en parler directement avec le référent handicap">Je préfère en parler directement avec le référent handicap</label>
       </div>
       <label class="q" for="f-amenagements">Si oui, quels aménagements faciliteraient votre formation ? (accès, supports adaptés, temps supplémentaire, pauses, interprète…)</label>
       <textarea id="f-amenagements"></textarea>
-      <label class="q">Souhaitez-vous être contacté(e) par notre référent handicap avant l'inscription ?</label>
-      <div class="opts" data-group="contact-referent">
+      <div class="q" id="q-contact-referent">Souhaitez-vous être contacté(e) par notre référent handicap avant l'inscription ?</div>
+      <div class="opts" role="radiogroup" aria-labelledby="q-contact-referent" data-group="contact-referent">
         <label class="opt"><input type="radio" name="contact-referent" value="Oui">Oui</label>
         <label class="opt"><input type="radio" name="contact-referent" value="Non">Non</label>
       </div>
@@ -289,8 +289,8 @@
       <textarea id="f-dispo"></textarea>
       <label class="q" for="f-contraintes">Avez-vous des contraintes particulières à nous signaler (professionnelles, familiales, géographiques) ?</label>
       <textarea id="f-contraintes"></textarea>
-      <label class="q">Comment avez-vous connu Mentor Numerik ?</label>
-      <div class="opts" data-group="source">
+      <div class="q" id="q-source">Comment avez-vous connu Mentor Numerik ?</div>
+      <div class="opts" role="radiogroup" aria-labelledby="q-source" data-group="source">
         <label class="opt"><input type="radio" name="source" value="Recherche internet">Recherche internet</label>
         <label class="opt"><input type="radio" name="source" value="Réseaux sociaux">Réseaux sociaux</label>
         <label class="opt"><input type="radio" name="source" value="Bouche-à-oreille">Bouche-à-oreille</label>
@@ -310,12 +310,12 @@
 
       <div class="submit-zone">
         <button type="submit" class="btn-submit" id="btn-submit">Envoyer mon questionnaire</button>
-        <p class="form-msg err" id="form-err"></p>
+        <p class="form-msg err" id="form-err" role="alert"></p>
       </div>
     </div>
   </form>
 
-  <div class="form-card done-card" id="done">
+  <div class="form-card done-card" id="done" role="status" tabindex="-1">
     <div class="done-icon">✓</div>
     <h2>Questionnaire envoyé !</h2>
     <p>Merci ! Vous recevez dans quelques instants un récapitulatif de vos réponses en PDF à l'adresse indiquée (pensez à vérifier vos indésirables).</p>
@@ -372,9 +372,24 @@
     if (!groupVal('handicap')) manquants.push('Question accessibilité / handicap');
     if (!document.getElementById('f-consent').checked) manquants.push('Consentement RGPD');
 
+    // Signale les champs à corriger aux lecteurs d'écran et y place le focus
+    const etat = (el, ok) => { el.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok ? null : el; };
+    const aCorriger = [
+      ...['f-formation', 'f-nom', 'f-prenom', 'f-tel'].map(id => etat(document.getElementById(id), !!val(id))),
+      etat(document.getElementById('f-email'), val('f-email').includes('@')),
+      ...['situation'].map(g => etat(document.querySelector(`[data-group="${g}"]`), !!groupVal(g))),
+      etat(document.getElementById('f-projet'), !!val('f-projet')),
+      ...['niveau', 'handicap'].map(g => etat(document.querySelector(`[data-group="${g}"]`), !!groupVal(g))),
+      etat(document.getElementById('f-consent'), document.getElementById('f-consent').checked)
+    ].filter(Boolean);
+
     if (manquants.length) {
       errBox.textContent = 'Merci de compléter : ' + manquants.join(', ') + '.';
       errBox.style.display = 'block';
+      const premier = aCorriger[0];
+      if (premier) {
+        (premier.matches('.opts') ? premier.querySelector('input') : premier).focus({ preventScroll: true });
+      }
       errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -426,6 +441,7 @@
       form.style.display = 'none';
       const done = document.getElementById('done');
       done.classList.add('show');
+      done.focus({ preventScroll: true });
       done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (err) {
       errBox.textContent = "L'envoi a échoué. Vérifiez votre connexion et réessayez, ou contactez-nous directement au 06 47 39 22 84.";

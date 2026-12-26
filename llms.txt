@@ -15,12 +15,15 @@ NDA 11 94 1216 294 (préfecture d'Île-de-France) · SIREN 790 056 626
 
 ## Financement
 
-- [CPF, OPCO, France Travail, plan de formation](https://www.mentor-numerik.fr/#financement) : tarifs de 900 € à 2 200 € selon le parcours et le format, reste à charge CPF dès 150 €.
+- [CPF, OPCO, France Travail, plan de formation](https://www.mentor-numerik.fr/#financement) : tarifs de 900 € à 2 200 € selon le parcours et le format, reste à charge CPF dès 150 € (0 € pour les demandeurs d'emploi) pour les parcours à 1 500 € ou moins. Le CPF est plafonné à 1 500 € pour les certifications du Répertoire Spécifique : pour Excel Avancé, le reste à charge est de 350 € en groupe de 2 à 3 et de 850 € en individuel.
 - [Questions fréquentes](https://www.mentor-numerik.fr/#faq)
 
 ## Inscription
 
-- [Préinscription et test de niveau](https://www.mentor-numerik.fr/questionnaire.html)
+Délai d'accès : 14 jours minimum après l'accord de financement.
+
+- [Questionnaire de préinscription](https://www.mentor-numerik.fr/questionnaire.html)
+- [Plaquette PDF : programmes, tarifs et restes à charge](https://www.mentor-numerik.fr/doc/2026-mentor-numerik-plaquette-excel-eni-rs7536.pdf)
 - [Contact](https://www.mentor-numerik.fr/#contact)
 
 ## Blog Excel
