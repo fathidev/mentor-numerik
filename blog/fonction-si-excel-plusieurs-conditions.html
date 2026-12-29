@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fonction SI Excel : une ou plusieurs conditions (ET, OU)</title>
+  <meta name="description" content="Fonction SI dans Excel : syntaxe, plusieurs conditions avec ET et OU, SI imbriqués et SI.CONDITIONS. Exemples concrets, exercice et corrigé à télécharger." />
+  <meta name="author" content="Fathi Bendjebbour – Mentor Numerik" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://www.mentor-numerik.fr/blog/fonction-si-excel-plusieurs-conditions.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Fonction SI Excel : une ou plusieurs conditions (ET, OU)" />
+  <meta property="og:description" content="Fonction SI dans Excel : syntaxe, plusieurs conditions avec ET et OU, SI imbriqués et SI.CONDITIONS. Exemples concrets, exercice et corrigé à télécharger." />
+  <meta property="og:url" content="https://www.mentor-numerik.fr/blog/fonction-si-excel-plusieurs-conditions.html" />
+  <meta property="og:image" content="https://www.mentor-numerik.fr/images/blog/fonction-si-excel.jpg" />
+  <meta property="og:site_name" content="Mentor Numerik" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.mentor-numerik.fr/images/blog/fonction-si-excel.jpg" />
+  <!-- Polices auto-hébergées : aucun appel aux serveurs Google, aucune IP transmise (RGPD) -->
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <style>
+    :root {
+      --navy:    #0d1b2a;
+      --ink:     #1a2e42;
+      --teal:    #00c8a0;
+      --teal-dk: #009e7e;
+      --amber:   #f5a623;
+      --white:   #ffffff;
+      --muted:   #c2cfe0;
+      --card-bg: #162233;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+    .top-reassurance {
+      background: rgba(13,27,42,.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,200,160,.2);
+      padding: .4rem 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.5rem; flex-wrap: nowrap; overflow: hidden;
+      font-size: .76rem; color: rgba(255,255,255,.85);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: 30px;
+    }
+    .top-reassurance span { display: flex; align-items: center; gap: .35rem; white-space: nowrap; flex-shrink: 0; }
+    .top-reassurance strong { color: var(--teal); }
+    .top-reassurance .sep { width: 1px; height: 12px; background: rgba(0,200,160,.3); flex-shrink: 0; }
+    @media (max-width: 600px) {
+      .top-reassurance { font-size: .7rem; gap: 0; height: 26px; padding: 0 4%; }
+      .top-reassurance .sep { display: none; }
+      .top-reassurance .tr-hide-mobile { display: none; }
+    }
+    nav {
+      position: fixed; top: 30px; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 5%;
+      background: rgba(13,27,42,.95); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,200,160,.15);
+    }
+    @media (max-width: 600px) { nav { top: 26px; padding: .6rem 4%; } }
+    .nav-logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; flex-shrink: 0; }
+    .nav-logo img { height: 44px; width: auto; border-radius: 10px; background: white; padding: 3px 5px; object-fit: contain; }
+    @media (max-width: 600px) { .nav-logo img { height: 36px; } .nav-logo { gap: .45rem; } }
+    .nav-logo-info { display: flex; flex-direction: column; gap: .1rem; }
+    .nav-brand-text { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: .04em; color: var(--white); white-space: nowrap; line-height: 1.2; }
+    .nav-brand-text span { color: var(--teal); }
+    .nav-brand-sub { font-size: .75rem; color: var(--teal); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; opacity: .85; }
+    @media (max-width: 600px) { .nav-brand-text { font-size: .8rem; } .nav-brand-sub { display: none; } }
+    .nav-links { list-style: none; display: flex; gap: 1.8rem; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: .94rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a.active { color: var(--teal); font-weight: 700; }
+    .nav-cta { background: var(--teal) !important; color: var(--navy) !important; padding: .5rem 1.3rem; border-radius: 50px; font-weight: 700 !important; transition: background .2s !important; }
+    .nav-cta:hover { background: var(--teal-dk) !important; }
+    .hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      padding: .5rem; width: 44px; height: 44px;
+      align-items: center; justify-content: center; flex-direction: column;
+      flex-shrink: 0; position: relative; z-index: 102;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 3px 0; border-radius: 2px; transition: .3s; }
+    .hamburger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .hamburger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    @media (max-width: 1280px) {
+      .nav-links { gap: 1.1rem; }
+      .nav-links a { font-size: .86rem; }
+      .nav-cta { padding: .45rem 1rem; }
+    }
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(13,27,42,.98);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        padding: 1.5rem 5%; gap: 1rem;
+        border-bottom: 1px solid rgba(0,200,160,.15);
+        max-height: calc(100vh - 100%); overflow-y: auto;
+      }
+      .hamburger { display: flex !important; }
+    }
+    .article-hero { padding: 9.5rem 5% 3rem; position: relative; overflow: hidden; }
+    .article-hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 60% 60% at 80% 30%, rgba(0,200,160,.1) 0%, transparent 70%);
+    }
+    .article-hero-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .post-cat {
+      display: inline-block;
+      padding: .28rem .85rem; border-radius: 50px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      background: rgba(0,200,160,.15); color: var(--teal); margin-bottom: 1rem;
+    }
+    .article-hero h1 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 1rem;
+    }
+    .article-hero h1 .accent { color: var(--teal); }
+    .article-meta { font-size: .82rem; color: var(--muted); }
+    article { padding: 1rem 5% 3rem; }
+    .article-body { max-width: 760px; margin: 0 auto; }
+    .article-body p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; font-size: .98rem; }
+    .article-body p strong { color: var(--white); }
+    .article-body h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.4rem; font-weight: 800; margin: 2.4rem 0 .9rem; }
+    .article-body h3 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 .6rem; color: var(--teal); }
+    .article-body ul, .article-body ol { margin: 0 0 1.2rem 1.3rem; color: var(--muted); line-height: 1.8; }
+    .article-body li { margin-bottom: .45rem; }
+    .article-body li strong { color: var(--white); }
+    code {
+      font-family: "Courier New", monospace; font-size: .88em;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px; padding: 2px 7px; color: var(--amber); white-space: nowrap;
+    }
+    .formula {
+      background: var(--card-bg); border: 1px solid rgba(0,200,160,.25);
+      border-radius: 14px; padding: 1.1rem 1.4rem; margin: 1.4rem 0; overflow-x: auto;
+    }
+    .formula code { background: none; border: none; color: var(--teal); font-size: .98rem; padding: 0; white-space: pre; font-weight: 700; }
+    .encadre {
+      background: var(--card-bg); border: 1px solid rgba(245,166,35,.35);
+      border-radius: 16px; padding: 1.4rem 1.6rem; margin: 1.8rem 0;
+    }
+    .encadre .encadre-tag { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: .5rem; }
+    .encadre p { margin-bottom: 0 !important; }
+    .article-body table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; font-size: .9rem; }
+    .article-body th { background: rgba(0,200,160,.1); color: var(--teal); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; text-align: left; }
+    .article-body th, .article-body td { border: 1px solid rgba(255,255,255,.09); padding: .65rem .9rem; color: var(--muted); }
+    .article-body td:first-child { color: var(--white); font-weight: 500; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .article-cta {
+      background: var(--card-bg); border: 2px solid rgba(0,200,160,.3);
+      border-radius: 22px; padding: 2.2rem 2rem; margin: 2.8rem 0 1.5rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .article-cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(0,200,160,.08) 0%, transparent 70%); }
+    .article-cta h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.3rem; font-weight: 800; margin: 0 0 .5rem !important; position: relative; z-index: 1; }
+    .article-cta p { font-size: .9rem; margin-bottom: 1.5rem !important; position: relative; z-index: 1; }
+    .btn-primary {
+      display: inline-block; background: var(--teal); color: var(--navy);
+      padding: .8rem 1.9rem; border-radius: 50px;
+      font-weight: 700; font-size: .95rem; text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 0 28px rgba(0,200,160,.35);
+      position: relative; z-index: 1; margin: 0 .4rem .6rem;
+    }
+    .btn-primary:hover { background: var(--teal-dk); transform: translateY(-2px); box-shadow: 0 0 44px rgba(0,200,160,.5); }
+    .btn-ghost {
+      display: inline-block; border: 1.5px solid rgba(255,255,255,.25); color: var(--white);
+      padding: .8rem 1.9rem; border-radius: 50px;
+      font-weight: 500; font-size: .95rem; text-decoration: none;
+      transition: border-color .2s, background .2s;
+      position: relative; z-index: 1; margin: 0 .4rem .6rem;
+    }
+    .btn-ghost:hover { border-color: var(--teal); background: rgba(0,200,160,.08); }
+    .back-link { display: inline-block; color: var(--teal); text-decoration: none; font-weight: 700; font-size: .9rem; margin-top: 1rem; }
+    .back-link:hover { text-decoration: underline; }
+    .share-bar {
+      display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+      margin: 2.2rem 0 0; padding: 1.2rem 1.4rem;
+      background: var(--card-bg); border: 1px solid rgba(255,255,255,.08); border-radius: 16px;
+    }
+    .share-label { font-family: "Plus Jakarta Sans", sans-serif; font-size: .85rem; font-weight: 700; color: var(--muted); margin-right: .3rem; }
+    .share-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      color: var(--white); cursor: pointer; text-decoration: none;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+    .share-btn:hover { border-color: var(--teal); background: rgba(0,200,160,.12); transform: translateY(-2px); }
+    .share-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .share-copy {
+      width: auto; border-radius: 50px; padding: 0 1.1rem; height: 42px;
+      font-family: "DM Sans", sans-serif; font-size: .82rem; font-weight: 500;
+    }
+    .share-copy.copied { border-color: var(--teal); color: var(--teal); }
+    footer { background: #091421; border-top: 1px solid rgba(255,255,255,.06); }
+    .footer-main { display: flex; flex-wrap: wrap; gap: 2rem; padding: 2rem 5%; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .footer-logo img { height: 60px; width: auto; background: white; border-radius: 10px; padding: 5px 8px; object-fit: contain; }
+    .footer-info { display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+    .footer-info .name { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1rem; }
+    .footer-info .name span { color: var(--teal); }
+    .footer-info small { font-size: .85rem; color: var(--muted); }
+    .footer-legal { padding: 1rem 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; border-bottom: 1px solid rgba(255,255,255,.04); }
+    .footer-ids { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .footer-ids span { font-size: .8rem; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; padding: .22rem .65rem; }
+    .footer-ids span strong { color: rgba(255,255,255,.6); }
+    .footer-mention { font-size: .79rem; color: var(--muted); max-width: 500px; line-height: 1.55; font-style: italic; }
+    .footer-copy { padding: .8rem 5%; }
+    .footer-copy p { font-size: .8rem; color: var(--muted); }
+    .footer-copy a { color: var(--teal); text-decoration: none; }
+    img { max-width: 100%; }
+    @media (max-width: 600px) {
+      .article-hero { padding: 8rem 4% 2rem; }
+      article { padding: .5rem 4% 2.5rem; }
+      .footer-main { flex-direction: column; align-items: flex-start; }
+    }
+    /* ---- Ajouts article VBA ---- */
+    .breadcrumb { font-size: .78rem; color: var(--muted); margin-bottom: .9rem; }
+    .breadcrumb a { color: var(--teal); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .post-video {
+      display: inline-block; padding: .1rem .5rem;
+      border-radius: 50px; font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+      background: rgba(245,166,35,.15); color: var(--amber); border: 1px solid rgba(245,166,35,.3);
+    }
+    .formula.vba { position: relative; padding-top: 2rem; }
+    .formula.vba::before {
+      content: "VBA"; position: absolute; top: .55rem; right: .9rem;
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--muted); opacity: .7;
+    }
+    .formula.vba code { font-weight: 600; font-size: .92rem; line-height: 1.65; }
+    .formula.vba .c { color: #7f95ad; font-weight: 400; font-style: italic; }
+    .resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.6rem 0 .6rem; }
+    .resource-card {
+      display: flex; align-items: center; gap: .9rem;
+      background: var(--card-bg); border: 1px solid rgba(0,200,160,.25); border-radius: 16px;
+      padding: 1rem 1.2rem; text-decoration: none; color: var(--white);
+      transition: border-color .2s, transform .15s, background .2s;
+    }
+    .resource-card:hover { border-color: var(--teal); background: rgba(0,200,160,.07); transform: translateY(-2px); }
+    .resource-ico {
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,200,160,.15); color: var(--teal); font-size: 1.1rem;
+    }
+    .resource-card strong { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; }
+    .resource-card small { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+    .article-body ol.steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .article-body ol.steps li {
+      counter-increment: step; position: relative; padding: .7rem 1rem .7rem 3.2rem; margin-bottom: .6rem;
+      background: var(--card-bg); border: 1px solid rgba(255,255,255,.07); border-radius: 12px;
+    }
+    .article-body ol.steps li::before {
+      content: counter(step); position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+      width: 1.6rem; height: 1.6rem; border-radius: 50%;
+      background: var(--teal); color: var(--navy); font-weight: 800; font-size: .8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .st { display: inline-block; padding: .2rem .65rem; border-radius: 6px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .st-ok { background: rgba(0,200,160,.18); color: var(--teal); border: 1px solid rgba(0,200,160,.4); }
+    .st-ko { background: rgba(255,99,99,.15); color: #ff8a8a; border: 1px solid rgba(255,99,99,.4); }
+    .video-wrap {
+      position: relative; aspect-ratio: 16 / 9; margin: 1.4rem 0 1rem;
+      border-radius: 18px; overflow: hidden; border: 1px solid rgba(0,200,160,.3); background: var(--card-bg);
+    }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-facade {
+      position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 1.5rem;
+      color: var(--white); font-family: "DM Sans", sans-serif; text-align: center;
+      background: radial-gradient(ellipse 70% 70% at 50% 40%, rgba(0,200,160,.16) 0%, transparent 70%), var(--card-bg);
+    }
+    .video-play {
+      width: 72px; height: 72px; border-radius: 50%; background: var(--teal); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; padding-left: 5px;
+      box-shadow: 0 0 36px rgba(0,200,160,.45); transition: transform .2s;
+    }
+    .video-facade:hover .video-play { transform: scale(1.08); }
+    .video-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.05rem; max-width: 440px; line-height: 1.35; }
+    .video-note { font-size: .78rem; color: var(--muted); }
+    @media (max-width: 600px) { .video-title { font-size: .92rem; } .video-play { width: 58px; height: 58px; } }
+    .article-figure { margin: 1.6rem 0; }
+    .article-figure img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); }
+    .article-figure figcaption { font-size: .8rem; color: var(--muted); margin-top: .5rem; text-align: center; }
+    .formula.vba .s { color: var(--amber); font-weight: 600; }
+    .sp { color: var(--amber); font-weight: 700; }
+    .mono { font-family: "Courier New", monospace; }
+    /* ---- Ajouts article jours ouvrés ---- */
+    .article-body tr.row-key td { background: rgba(0,200,160,.1); color: var(--white); font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.6rem 0; }
+    .stat { background: var(--card-bg); border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 1.1rem; text-align: center; }
+    .stat.on { border-color: var(--teal); background: rgba(0,200,160,.08); }
+    .stat-big { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--white); }
+    .stat.on .stat-big { color: var(--teal); }
+    .stat small { display: block; color: var(--muted); font-size: .8rem; margin-top: .3rem; line-height: 1.4; }
+    .cal { background: var(--card-bg); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 1.1rem; margin: 1.6rem 0; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; }
+    .cal .h { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: center; color: var(--muted); padding-bottom: .2rem; }
+    .cal .d { min-height: 58px; border-radius: 10px; padding: .35rem .45rem; border: 1px solid transparent; }
+    .cal .d b { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; }
+    .cal .d i { display: block; font-style: normal; font-size: .75rem; line-height: 1.2; margin-top: .15rem; }
+    .cal .e { background: transparent; }
+    .cal .w { background: rgba(0,200,160,.12); border-color: rgba(0,200,160,.3); }
+    .cal .s { background: rgba(245,166,35,.14); border-color: rgba(245,166,35,.4); color: var(--amber); }
+    .cal .u { background: rgba(255,255,255,.03); color: rgba(194,207,224,.75); }
+    .cal .f { background: rgba(255,99,99,.15); border-color: rgba(255,99,99,.45); color: #ff9d9d; }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .9rem; font-size: .8rem; color: var(--muted); }
+    .cal-legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+    .lg-w::before { background: rgba(0,200,160,.5); } .lg-s::before { background: var(--amber); } .lg-f::before { background: #ff8a8a; } .lg-u::before { background: rgba(255,255,255,.15); }
+    @media (max-width: 600px) { .stats { grid-template-columns: 1fr; } .cal .d { min-height: 42px; } .cal .d i { display: none; } }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
+    @media (max-width: 600px) { code { white-space: normal; overflow-wrap: anywhere; } }
+    /* ---- Ajouts décembre 2026 : téléchargements, FAQ, notes ---- */
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .9rem; margin: 1.6rem 0 2rem; }
+    .dl-card { display: flex; align-items: center; gap: .9rem; text-decoration: none; background: var(--card-bg); border: 1px solid rgba(0,200,160,.3); border-radius: 16px; padding: 1rem 1.2rem; color: var(--white); transition: border-color .2s, background .2s; }
+    .dl-card:hover { border-color: var(--teal); background: rgba(0,200,160,.08); }
+    .dl-card strong { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; }
+    .dl-card small { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; overflow-wrap: anywhere; }
+    .dl-ico { font-size: 1.6rem; flex-shrink: 0; }
+    .dl-alt { border-color: rgba(245,166,35,.35); }
+    .inline-link { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-item { background: var(--card-bg); border: 1px solid rgba(255,255,255,.09); border-radius: 14px; margin-bottom: .7rem; }
+    .faq-item summary { cursor: pointer; padding: 1rem 1.2rem; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: .98rem; }
+    .faq-item p { padding: 0 1.2rem 1rem; margin: 0; }
+    .src-note { font-size: .85rem !important; }
+    .formula code { font-size: .92rem; line-height: 1.7; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .85rem; }
+    .footer-nav a { color: var(--teal); text-decoration: none; padding: .3rem 0; }
+    .footer-nav a:hover { text-decoration: underline; }
+    @media (max-width: 600px) { .formula code { white-space: pre-wrap; overflow-wrap: anywhere; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mentor-numerik.fr/#organisation",
+      "name": "Mentor Numerik",
+      "url": "https://www.mentor-numerik.fr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.mentor-numerik.fr/images/logo-mentor.png"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.mentor-numerik.fr/blog/fonction-si-excel-plusieurs-conditions.html#article",
+      "headline": "Fonction SI dans Excel : une ou plusieurs conditions, avec ET et OU",
+      "description": "Fonction SI dans Excel : syntaxe, plusieurs conditions avec ET et OU, SI imbriqués et SI.CONDITIONS. Exemples concrets, exercice et corrigé à télécharger.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "articleSection": "Astuces Excel",
+      "keywords": "fonction SI Excel, SI plusieurs conditions, SI imbriqué, SI ET, SI OU, SI.CONDITIONS",
+      "image": "https://www.mentor-numerik.fr/images/blog/fonction-si-excel.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.mentor-numerik.fr/#fathi-bendjebbour",
+        "name": "Fathi Bendjebbour",
+        "jobTitle": "Formateur Excel certifié ENI",
+        "sameAs": [
+          "https://www.linkedin.com/in/fathi-b-555b62221/"
+        ]
+      },
+      "publisher": {
+        "@id": "https://www.mentor-numerik.fr/#organisation"
+      },
+      "mainEntityOfPage": "https://www.mentor-numerik.fr/blog/fonction-si-excel-plusieurs-conditions.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Combien de SI peut-on imbriquer dans Excel ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Excel accepte jusqu'à 64 niveaux. En pratique, au-delà de trois, la formule devient difficile à relire : préférez SI.CONDITIONS ou une table de correspondance avec RECHERCHEV."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment écrire un SI avec trois conditions ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si les trois doivent être vraies, utilisez ET : =SI(ET(A2>10;B2=\"Oui\";C2<5);\"OK\";\"\"). Si une seule suffit, remplacez ET par OU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi SI.CONDITIONS affiche-t-il #NOM? ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Votre version d'Excel est antérieure à 2019 et ne connaît pas cette fonction. Revenez aux SI imbriqués, qui donnent le même résultat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment tester si une cellule est vide ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Écrivez =SI(A2=\"\";\"À compléter\";A2). Le test A2=\"\" repère une cellule vide, mais aussi une formule qui n'affiche rien."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.mentor-numerik.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.mentor-numerik.fr/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fonction SI",
+          "item": "https://www.mentor-numerik.fr/blog/fonction-si-excel-plusieurs-conditions.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="top-reassurance">
+  <span>🏅 Organisme de formation certifié <strong>Qualiopi</strong></span>
+  <div class="sep tr-hide-mobile"></div>
+  <span class="tr-hide-mobile">🖥️ 100 % distanciel · <strong>Réponse sous 24h</strong></span>
+</div>
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/logo-mentor.png" alt="Mentor Numerik" />
+    <div class="nav-logo-info">
+      <span class="nav-brand-text">MENTOR <span>NUMERIK</span></span>
+      <span class="nav-brand-sub">Organisme de formation · Numérique</span>
+    </div>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index.html#formations">Formations</a></li>
+    <li><a href="../certification-eni-excel.html">Certification ENI</a></li>
+    <li><a href="../index.html#financement">Financement</a></li>
+    <li><a href="../blog.html" class="active">Blog</a></li>
+    <li><a href="../questionnaire.html">Se préinscrire</a></li>
+    <li><a href="../index.html#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<main id="contenu" tabindex="-1">
+<header class="article-hero">
+  <div class="article-hero-bg"></div>
+  <div class="article-hero-content">
+    <div class="breadcrumb" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog.html">Blog</a> › <span>Fonction SI</span></div>
+    <span class="post-cat">Astuce Excel · Compétence C5</span>
+    <h1>Fonction SI dans <span class="accent">Excel</span> : une ou plusieurs conditions, avec ET et OU</h1>
+    <div class="article-meta">29 décembre 2026 · 8 min de lecture · Par Fathi Bendjebbour · 📥 Exercice corrigé</div>
+  </div>
+</header>
+
+<article>
+  <div class="article-body">
+
+    <p>« Si l'objectif est atteint, verser la prime, sinon rien. » Cette phrase, vous la dites tous les jours. La <strong>fonction SI</strong> la traduit dans Excel : elle teste une condition, puis affiche un résultat ou un autre.</p>
+    <p>Dans cet article, vous partez d'un test simple, puis vous combinez <strong>plusieurs conditions</strong> avec ET, OU, les SI imbriqués et SI.CONDITIONS. Le tout sur un même cas : les primes de 12 commerciaux.</p>
+
+    <figure class="article-figure"><img src="../images/blog/fonction-si-excel.jpg" alt="Fonction SI dans Excel : si le chiffre d'affaires atteint l'objectif, afficher Atteint, sinon Non atteint" width="1280" height="720" /></figure>
+
+    <div class="dl-grid">
+      <a class="dl-card" href="../doc/blog/Exercice_Fonction_SI.xlsx" download><span class="dl-ico">📊</span><span><strong>Le fichier d'entraînement</strong><small>12 commerciaux, énoncé et corrigé inclus</small></span></a>
+      <a class="dl-card" href="#exercice"><span class="dl-ico">🎯</span><span><strong>Les résultats attendus</strong><small>Pour vous corriger seul</small></span></a>
+    </div>
+
+    <h2>1. La syntaxe de la fonction SI</h2>
+    <div class="formula"><code>=SI(condition;valeur_si_vrai;valeur_si_faux)</code></div>
+    <ul>
+      <li><strong>condition</strong> : une question dont la réponse est oui ou non. Exemple : <code>D6&gt;=C6</code>.</li>
+      <li><strong>valeur_si_vrai</strong> : ce qu'Excel affiche si la réponse est oui.</li>
+      <li><strong>valeur_si_faux</strong> : ce qu'Excel affiche si la réponse est non.</li>
+    </ul>
+    <p>Six opérateurs suffisent pour écrire vos conditions :</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Opérateur</th><th>Signification</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><code>=</code></td><td>égal à</td><td><code>B6="Est"</code></td></tr>
+        <tr><td><code>&lt;&gt;</code></td><td>différent de</td><td><code>B6&lt;&gt;"Est"</code></td></tr>
+        <tr><td><code>&gt;</code></td><td>strictement supérieur à</td><td><code>D6&gt;50000</code></td></tr>
+        <tr><td><code>&gt;=</code></td><td>supérieur ou égal à</td><td><code>D6&gt;=C6</code></td></tr>
+        <tr><td><code>&lt;</code></td><td>strictement inférieur à</td><td><code>E6&lt;4</code></td></tr>
+        <tr><td><code>&lt;=</code></td><td>inférieur ou égal à</td><td><code>E6&lt;=3</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="encadre"><div class="encadre-tag">💡 Les guillemets</div><p>Un texte s'écrit toujours entre guillemets : <code>"Atteint"</code>. Un nombre, jamais : <code>300</code>. Pour ne rien afficher, utilisez deux guillemets collés : <code>""</code>.</p></div>
+
+    <h2>2. Une seule condition : statut et prime</h2>
+    <p>Dans le fichier, la colonne C contient l'objectif et la colonne D le chiffre d'affaires réalisé. Le statut s'écrit ainsi :</p>
+    <div class="formula"><code>=SI(D6&gt;=C6;"Atteint";"Non atteint")</code></div>
+    <p>SI peut aussi renvoyer un <strong>calcul</strong>. La prime vaut 5 % du chiffre d'affaires si l'objectif est atteint, sinon 0 :</p>
+    <div class="formula"><code>=SI(D6&gt;=C6;D6*Paramètres!$B$3;0)</code></div>
+    <p>Le taux est rangé dans une feuille Paramètres. S'il passe à 6 %, vous changez une seule cellule et les 12 primes suivent. Les <code>$</code> (touche <code>F4</code>) empêchent la référence de glisser à la recopie.</p>
+    <div class="encadre"><div class="encadre-tag">⚠️ Le piège du « &gt; »</div><p>Lucas réalise exactement 42 000 € pour un objectif de 42 000 €. Avec <code>&gt;</code>, il perd sa prime. Avec <code>&gt;=</code>, il la touche. Testez toujours la valeur limite.</p></div>
+
+    <h2>3. Plusieurs conditions : SI avec ET, SI avec OU</h2>
+    <h3>ET : toutes les conditions doivent être vraies</h3>
+    <p>Bonus de 300 € si l'objectif est atteint <strong>et</strong> si le commercial compte au moins 4 nouveaux clients :</p>
+    <div class="formula"><code>=SI(ET(D6&gt;=C6;E6&gt;=4);300;0)</code></div>
+    <h3>OU : une seule condition vraie suffit</h3>
+    <p>Alerte si le chiffre d'affaires est sous 80 % de l'objectif <strong>ou</strong> s'il n'y a aucun nouveau client :</p>
+    <div class="formula"><code>=SI(OU(D6&lt;C6*80%;E6=0);"À accompagner";"")</code></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Condition 1</th><th>Condition 2</th><th>ET</th><th>OU</th></tr></thead>
+      <tbody>
+        <tr><td>Vrai</td><td>Vrai</td><td>Vrai</td><td>Vrai</td></tr>
+        <tr><td>Vrai</td><td>Faux</td><td>Faux</td><td>Vrai</td></tr>
+        <tr><td>Faux</td><td>Vrai</td><td>Faux</td><td>Vrai</td></tr>
+        <tr><td>Faux</td><td>Faux</td><td>Faux</td><td>Faux</td></tr>
+      </tbody>
+    </table></div>
+    <p>ET et OU s'écrivent <strong>à l'intérieur</strong> du SI, avec leurs propres parenthèses. Les seuils (4 clients, 80 %) sont écrits en clair ici pour la lecture ; dans le corrigé, ils pointent vers la feuille Paramètres.</p>
+
+    <h2>4. Plus de deux résultats : les SI imbriqués</h2>
+    <p>Vous voulez quatre niveaux selon le taux d'atteinte (colonne F). Chaque « sinon » contient alors un nouveau SI :</p>
+    <div class="formula"><code>=SI(F6&gt;=120%;"Excellent";
+ SI(F6&gt;=100%;"Atteint";
+ SI(F6&gt;=80%;"Proche";"À relancer")))</code></div>
+    <p>Excel lit de gauche à droite et <strong>s'arrête au premier test vrai</strong>. L'ordre compte : commencez par le seuil le plus élevé. Si vous placez 80 % en premier, un commercial à 126 % sera classé « Proche ».</p>
+
+    <h2>5. SI.CONDITIONS : la version lisible</h2>
+    <p>À partir d'Excel 2019, SI.CONDITIONS évite les parenthèses en cascade :</p>
+    <div class="formula"><code>=SI.CONDITIONS(F6&gt;=120%;"Excellent";
+ F6&gt;=100%;"Atteint";
+ F6&gt;=80%;"Proche";
+ VRAI;"À relancer")</code></div>
+    <p>Le dernier couple, <code>VRAI;"À relancer"</code>, joue le rôle du « sinon ». Sans lui, Excel affiche <code>#N/A</code> quand aucun test n'est vrai.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Votre besoin</th><th>Fonction à utiliser</th></tr></thead>
+      <tbody>
+        <tr><td>2 résultats, 1 condition</td><td>SI</td></tr>
+        <tr><td>2 résultats, plusieurs conditions</td><td>SI + ET ou SI + OU</td></tr>
+        <tr><td>3 ou 4 résultats, toutes versions d'Excel</td><td>SI imbriqués</td></tr>
+        <tr><td>3 résultats ou plus, Excel 2019, 2021, 2024 ou 365</td><td>SI.CONDITIONS</td></tr>
+        <tr><td>Une longue grille de correspondance</td><td><a href="recherchev-excel-guide.html" class="inline-link">RECHERCHEV</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>6. Les 5 erreurs fréquentes</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Symptôme</th><th>Cause</th><th>Correction</th></tr></thead>
+      <tbody>
+        <tr><td><code>#NOM?</code></td><td>Texte sans guillemets, ou SI.CONDITIONS dans une version trop ancienne</td><td>Écrire <code>"Atteint"</code> ; repasser en SI imbriqués</td></tr>
+        <tr><td>La cellule affiche FAUX</td><td>Le troisième argument manque</td><td>Ajouter <code>;""</code> ou <code>;0</code></td></tr>
+        <tr><td>Un cas limite est mal classé</td><td><code>&gt;</code> au lieu de <code>&gt;=</code></td><td>Tester la valeur exacte du seuil</td></tr>
+        <tr><td>Tout le monde a le même niveau</td><td>Seuils dans le mauvais ordre</td><td>Du plus élevé au plus bas</td></tr>
+        <tr><td>Le test sur un nombre est toujours faux</td><td>Le « nombre » est stocké en texte</td><td>Vérifier le <a href="formats-donnees-excel.html" class="inline-link">format des données</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="encadre"><div class="encadre-tag">🏅 Le lien avec la certification ENI</div><p>Les calculs conditionnels relèvent de la compétence C5 de la <a href="../certification-eni-excel.html" class="inline-link">certification ENI Excel RS7536</a>, évaluée au niveau Avancé.</p></div>
+
+    <h2 id="exercice">7. À vous de jouer</h2>
+    <p>Téléchargez le fichier et remplissez les cellules jaunes de la feuille Exercice. N'ouvrez la feuille Corrigé qu'après avoir essayé. Vous devez obtenir :</p>
+    <div class="stats">
+      <div class="stat on"><div class="stat-big">6</div><small>objectifs atteints sur 12</small></div>
+      <div class="stat on"><div class="stat-big">15 730 €</div><small>de primes au total</small></div>
+      <div class="stat on"><div class="stat-big">4</div><small>bonus versés, soit 1 200 €</small></div>
+    </div>
+    <p>Autres repères : 4 commerciaux à accompagner, et 3 personnes dans chacun des quatre niveaux. <strong>Défi :</strong> passez le taux de prime à 6 %. Le total doit devenir 18 876 €.</p>
+    <div class="dl-grid"><a class="dl-card" href="../doc/blog/Exercice_Fonction_SI.xlsx" download><span class="dl-ico">🎯</span><span><strong>Télécharger l'exercice</strong><small>Exercice_Fonction_SI.xlsx</small></span></a></div>
+
+    <h2>Questions fréquentes</h2>
+    <details class="faq-item"><summary>Combien de SI peut-on imbriquer dans Excel ?</summary><p>Excel accepte jusqu'à 64 niveaux. En pratique, au-delà de trois, la formule devient difficile à relire : préférez SI.CONDITIONS ou une table de correspondance avec RECHERCHEV.</p></details>
+    <details class="faq-item"><summary>Comment écrire un SI avec trois conditions ?</summary><p>Si les trois doivent être vraies, utilisez ET : <code>=SI(ET(A2&gt;10;B2="Oui";C2&lt;5);"OK";"")</code>. Si une seule suffit, remplacez ET par OU.</p></details>
+    <details class="faq-item"><summary>Pourquoi SI.CONDITIONS affiche-t-il #NOM? ?</summary><p>Votre version d'Excel est antérieure à 2019 et ne connaît pas cette fonction. Revenez aux SI imbriqués, qui donnent le même résultat.</p></details>
+    <details class="faq-item"><summary>Comment tester si une cellule est vide ?</summary><p>Écrivez <code>=SI(A2="";"À compléter";A2)</code>. Le test <code>A2=""</code> repère une cellule vide, mais aussi une formule qui n'affiche rien.</p></details>
+
+    <h2>À retenir</h2>
+    <ol>
+      <li><code>=SI(condition;si vrai;si faux)</code> : trois arguments, séparés par des points-virgules.</li>
+      <li><strong>ET</strong> exige que tout soit vrai, <strong>OU</strong> se contente d'une condition.</li>
+      <li>SI imbriqués : du seuil le plus élevé au plus bas.</li>
+      <li>SI.CONDITIONS est plus lisible, avec <code>VRAI</code> en dernier test.</li>
+      <li>Les seuils se rangent dans des cellules, pas dans les formules.</li>
+    </ol>
+    <p>Pour fiabiliser les valeurs que vous testez, ajoutez une <a href="liste-deroulante-excel.html" class="inline-link">liste déroulante</a> : plus de « Livré » et « livrée » à gérer.</p>
+
+    <!-- Boutons de partage : aucun réglage à faire, les URLs sont générées automatiquement -->
+    <div class="share-bar">
+      <span class="share-label">Partager cet article :</span>
+      <a class="share-btn" data-share="linkedin" href="#" aria-label="Partager sur LinkedIn" title="LinkedIn">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.27c-.97 0-1.75-.79-1.75-1.76s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.76-1.75 1.76zm13.5 12.27h-3v-5.6c0-3.37-4-3.11-4 0v5.6h-3v-11h3v1.77c1.4-2.59 7-2.78 7 2.48v6.75z"/></svg>
+      </a>
+      <a class="share-btn" data-share="x" href="#" aria-label="Partager sur X (Twitter)" title="X / Twitter">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82h-3.31l7.73-8.84-8.16-10.66h6.83l4.71 6.23 5.46-6.23zm-1.16 17.52h1.83l-11.83-15.64h-1.97l11.97 15.64z"/></svg>
+      </a>
+      <a class="share-btn" data-share="facebook" href="#" aria-label="Partager sur Facebook" title="Facebook">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M24 12.07c0-6.63-5.37-12-12-12s-12 5.37-12 12c0 5.99 4.39 10.95 10.13 11.85v-8.38h-3.05v-3.47h3.05v-2.64c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.95h-1.52c-1.49 0-1.96.93-1.96 1.88v2.25h3.33l-.53 3.47h-2.8v8.38c5.74-.9 10.13-5.86 10.13-11.85z"/></svg>
+      </a>
+      <a class="share-btn" data-share="whatsapp" href="#" aria-label="Partager sur WhatsApp" title="WhatsApp">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.9 9.88zm8.42-18.3a11.82 11.82 0 0 0-8.42-3.49c-6.56 0-11.9 5.33-11.9 11.89 0 2.1.55 4.14 1.59 5.94l-1.69 6.16 6.31-1.65a11.9 11.9 0 0 0 5.68 1.44h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.47-8.4z"/></svg>
+      </a>
+      <a class="share-btn" data-share="email" href="#" aria-label="Partager par e-mail" title="E-mail">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4h-16c-1.1 0-1.99.9-1.99 2l-.01 12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-12c0-1.1-.9-2-2-2zm0 4-8 5-8-5v-2l8 5 8-5v2z"/></svg>
+      </a>
+      <button class="share-btn share-copy" id="share-copy" type="button" aria-label="Copier le lien">🔗 Copier le lien</button>
+    </div>
+
+    <div class="article-cta">
+      <h2>Passez aux formules avancées</h2>
+      <p>SI imbriqués, RECHERCHEV, SOMME.SI.ENS : 21 h en visio avec un formateur, certification ENI RS7536 incluse.</p>
+      <a href="../formation-excel-avance.html" class="btn-primary">Voir la formation Excel avancé</a>
+      <a href="../questionnaire.html" class="btn-ghost">Se préinscrire</a>
+    </div>
+
+    <a href="../blog.html" class="back-link">← Retour au blog</a>
+
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-logo">
+      <img src="../images/logo-mentor.png" alt="Mentor Numerik" />
+    </div>
+    <div class="footer-info">
+      <div class="name">MENTOR <span>NUMERIK</span></div>
+      <small>Organisme de formation bureautique · Certification ENI</small>
+    </div>
+    <div class="footer-nav" role="navigation" aria-label="Formations et certification">
+      <a href="../formation-excel-debutant.html">Formation Excel débutant</a>
+      <a href="../formation-excel-avance.html">Formation Excel avancé</a>
+      <a href="../certification-eni-excel.html">Certification ENI Excel</a>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <div class="footer-ids">
+      <span>Certificat Qualiopi : <strong>QUA008921</strong></span>
+      <span>SIREN : <strong>790 056 626</strong></span>
+    </div>
+    <p class="footer-mention">Enregistré sous le n° 11 94 1216 294 auprès du préfet de région d'Île-de-France. Cet enregistrement ne vaut pas agrément de l'État.</p>
+  </div>
+  <div class="footer-copy">
+    <p>© 2026 Mentor Numerik · <a href="tel:+33647392284">06 47 39 22 84</a> · <a href="mailto:contact@mentor-numerik.fr">contact@mentor-numerik.fr</a> · <a href="../mentions-legales.html">Mentions légales</a></p>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('nav-links');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Partage : les URLs sont générées automatiquement depuis la page courante
+  const pageUrl = encodeURIComponent(location.href);
+  const pageTitle = encodeURIComponent(document.title);
+  const shareUrls = {
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`,
+    x: `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`,
+    whatsapp: `https://wa.me/?text=${pageTitle}%20${pageUrl}`,
+    email: `mailto:?subject=${pageTitle}&body=${pageUrl}`
+  };
+  document.querySelectorAll('[data-share]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const url = shareUrls[a.dataset.share];
+      if (a.dataset.share === 'email') { location.href = url; return; }
+      window.open(url, 'partager', 'width=600,height=520,noopener');
+    });
+  });
+  const copyBtn = document.getElementById('share-copy');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copyBtn.textContent = '✓ Lien copié !';
+      copyBtn.classList.add('copied');
+      setTimeout(() => { copyBtn.textContent = '🔗 Copier le lien'; copyBtn.classList.remove('copied'); }, 2000);
+    } catch (err) {
+      prompt('Copiez le lien :', location.href);
+    }
+  });
+</script>
+</body>
+</html>

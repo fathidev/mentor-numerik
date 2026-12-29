@@ -967,3 +967,10 @@ body.modal-locked { overflow: hidden; }
 .modal input:focus-visible, .modal select:focus-visible, .modal textarea:focus-visible,
 .modal button:focus-visible, .modal a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .mdone:focus { outline: none; }
+
+/* Liens vers les pages de formation */
+.card-more { margin: 0 0 1.1rem; }
+.card-more a, .cert-info p a { color: var(--teal); font-weight: 700; font-size: .9rem; text-underline-offset: 3px; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .85rem; }
+.footer-nav a { color: var(--teal); text-decoration: none; padding: .3rem 0; }
+.footer-nav a:hover { text-decoration: underline; }

@@ -8,9 +8,9 @@ NDA 11 94 1216 294 (préfecture d'Île-de-France) · SIREN 790 056 626
 
 ## Formations
 
-- [Excel Opérationnel – Certification ENI RS7536](https://www.mentor-numerik.fr/#formations) : 14 heures en visioconférence, pour débutants et faux débutants. Créer, mettre en forme, imprimer et partager des tableaux et graphiques.
-- [Excel Avancé – Certification ENI RS7536](https://www.mentor-numerik.fr/#formations) : 21 heures en visioconférence. Fonctions de recherche, SI imbriqués, SOMME.SI.ENS, tableaux croisés dynamiques et tableaux de bord.
-- [La certification ENI RS7536](https://www.mentor-numerik.fr/#certification) : certification enregistrée au Répertoire Spécifique de France Compétences, épreuve en ligne e-surveillée.
+- [Excel Opérationnel – Certification ENI RS7536](https://www.mentor-numerik.fr/formation-excel-debutant.html) : 14 heures en visioconférence, pour débutants et faux débutants. Créer, mettre en forme, imprimer et partager des tableaux et graphiques.
+- [Excel Avancé – Certification ENI RS7536](https://www.mentor-numerik.fr/formation-excel-avance.html) : 21 heures en visioconférence. Fonctions de recherche, SI imbriqués, SOMME.SI.ENS, tableaux croisés dynamiques et tableaux de bord.
+- [La certification ENI RS7536](https://www.mentor-numerik.fr/certification-eni-excel.html) : certification enregistrée au Répertoire Spécifique de France Compétences, épreuve en ligne e-surveillée.
 - [Déroulé de la formation](https://www.mentor-numerik.fr/#process) : quiz de positionnement, classes virtuelles, entraînement, épreuve.
 
 ## Financement
@@ -29,6 +29,9 @@ Délai d'accès : 14 jours minimum après l'accord de financement.
 ## Blog Excel
 
 - [Tous les articles](https://www.mentor-numerik.fr/blog.html)
+- [Fonction SI dans Excel : une ou plusieurs conditions, avec ET et OU](https://www.mentor-numerik.fr/blog/fonction-si-excel-plusieurs-conditions.html)
+- [Liste déroulante Excel : la créer en 2 minutes, puis la rendre automatique](https://www.mentor-numerik.fr/blog/liste-deroulante-excel.html)
+- [Préparer la certification ENI Excel : les 6 compétences et un plan en 4 semaines](https://www.mentor-numerik.fr/blog/preparer-certification-eni-excel-rs7536.html)
 - [Calculer les jours ouvrés dans Excel : fériés et samedi](https://www.mentor-numerik.fr/blog/calculer-jours-ouvres-excel-feries-samedi.html)
 - [Macro VBA Excel : nettoyer une liste de contacts en 1 clic](https://www.mentor-numerik.fr/blog/macro-vba-nettoyer-liste-contacts-excel.html)
 - [Première macro VBA Excel : automatiser un statut de stock](https://www.mentor-numerik.fr/blog/initiation-macro-vba-excel-statut-stock.html)
@@ -42,4 +45,4 @@ Délai d'accès : 14 jours minimum après l'accord de financement.
 ## Optional
 
 - [Mentions légales](https://www.mentor-numerik.fr/mentions-legales.html)
-- [Chaîne YouTube](https://www.youtube.com/@mentornumerik)
+- [Chaîne YouTube](https://www.youtube.com/@mentor_numerik)

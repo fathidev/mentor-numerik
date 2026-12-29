@@ -7,18 +7,18 @@
   <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tableau croisé dynamique Excel : le tutoriel simple en 4 étapes | Mentor Numerik</title>
-  <meta name="description" content="Créez votre premier tableau croisé dynamique en 4 étapes : préparation des données, zones, calculs, segments. Les 3 erreurs à éviter. Par Mentor Numerik, centre agréé ENI." />
+  <title>Tableau croisé dynamique Excel : tutoriel et exercice</title>
+  <meta name="description" content="Créez un tableau croisé dynamique Excel en 4 étapes : données, zones, calculs, dates groupées, segments. Schémas, vidéo et exercice à télécharger." />
   <link rel="canonical" href="https://www.mentor-numerik.fr/blog/tableaux-croises-dynamiques-excel.html" />
   <!-- Open Graph : aperçu du lien sur LinkedIn, Facebook, WhatsApp… -->
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Tableau croisé dynamique Excel : le tutoriel simple en 4 étapes" />
-  <meta property="og:description" content="Préparation des données, les 4 zones, segments et actualisation : analysez 5 000 lignes en 10 secondes. Par Mentor Numerik, centre agréé ENI." />
+  <meta property="og:title" content="Tableau croisé dynamique Excel : tutoriel et exercice" />
+  <meta property="og:description" content="Créez un tableau croisé dynamique Excel en 4 étapes : données, zones, calculs, dates groupées, segments. Schémas, vidéo et exercice à télécharger." />
   <meta property="og:url" content="https://www.mentor-numerik.fr/blog/tableaux-croises-dynamiques-excel.html" />
-  <meta property="og:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
+  <meta property="og:image" content="https://www.mentor-numerik.fr/images/blog/tableau-croise-dynamique-excel.jpg" />
   <meta property="og:site_name" content="Mentor Numerik" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:image" content="https://www.mentor-numerik.fr/images/og-mentor-numerik.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.mentor-numerik.fr/images/blog/tableau-croise-dynamique-excel.jpg" />
   <!-- Polices auto-hébergées : aucun appel aux serveurs Google, aucune IP transmise (RGPD) -->
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -223,9 +223,121 @@
       article { padding: .5rem 4% 2.5rem; }
       .footer-main { flex-direction: column; align-items: flex-start; }
     }
+    /* ---- Ajouts article VBA ---- */
+    .breadcrumb { font-size: .78rem; color: var(--muted); margin-bottom: .9rem; }
+    .breadcrumb a { color: var(--teal); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .post-video {
+      display: inline-block; padding: .1rem .5rem;
+      border-radius: 50px; font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+      background: rgba(245,166,35,.15); color: var(--amber); border: 1px solid rgba(245,166,35,.3);
+    }
+    .formula.vba { position: relative; padding-top: 2rem; }
+    .formula.vba::before {
+      content: "VBA"; position: absolute; top: .55rem; right: .9rem;
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--muted); opacity: .7;
+    }
+    .formula.vba code { font-weight: 600; font-size: .92rem; line-height: 1.65; }
+    .formula.vba .c { color: #7f95ad; font-weight: 400; font-style: italic; }
+    .resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.6rem 0 .6rem; }
+    .resource-card {
+      display: flex; align-items: center; gap: .9rem;
+      background: var(--card-bg); border: 1px solid rgba(0,200,160,.25); border-radius: 16px;
+      padding: 1rem 1.2rem; text-decoration: none; color: var(--white);
+      transition: border-color .2s, transform .15s, background .2s;
+    }
+    .resource-card:hover { border-color: var(--teal); background: rgba(0,200,160,.07); transform: translateY(-2px); }
+    .resource-ico {
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,200,160,.15); color: var(--teal); font-size: 1.1rem;
+    }
+    .resource-card strong { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; }
+    .resource-card small { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+    .article-body ol.steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .article-body ol.steps li {
+      counter-increment: step; position: relative; padding: .7rem 1rem .7rem 3.2rem; margin-bottom: .6rem;
+      background: var(--card-bg); border: 1px solid rgba(255,255,255,.07); border-radius: 12px;
+    }
+    .article-body ol.steps li::before {
+      content: counter(step); position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+      width: 1.6rem; height: 1.6rem; border-radius: 50%;
+      background: var(--teal); color: var(--navy); font-weight: 800; font-size: .8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .st { display: inline-block; padding: .2rem .65rem; border-radius: 6px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .st-ok { background: rgba(0,200,160,.18); color: var(--teal); border: 1px solid rgba(0,200,160,.4); }
+    .st-ko { background: rgba(255,99,99,.15); color: #ff8a8a; border: 1px solid rgba(255,99,99,.4); }
+    .video-wrap {
+      position: relative; aspect-ratio: 16 / 9; margin: 1.4rem 0 1rem;
+      border-radius: 18px; overflow: hidden; border: 1px solid rgba(0,200,160,.3); background: var(--card-bg);
+    }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-facade {
+      position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 1.5rem;
+      color: var(--white); font-family: "DM Sans", sans-serif; text-align: center;
+      background: radial-gradient(ellipse 70% 70% at 50% 40%, rgba(0,200,160,.16) 0%, transparent 70%), var(--card-bg);
+    }
+    .video-play {
+      width: 72px; height: 72px; border-radius: 50%; background: var(--teal); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; padding-left: 5px;
+      box-shadow: 0 0 36px rgba(0,200,160,.45); transition: transform .2s;
+    }
+    .video-facade:hover .video-play { transform: scale(1.08); }
+    .video-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.05rem; max-width: 440px; line-height: 1.35; }
+    .video-note { font-size: .78rem; color: var(--muted); }
+    @media (max-width: 600px) { .video-title { font-size: .92rem; } .video-play { width: 58px; height: 58px; } }
+    .article-figure { margin: 1.6rem 0; }
+    .article-figure img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); }
+    .article-figure figcaption { font-size: .8rem; color: var(--muted); margin-top: .5rem; text-align: center; }
+    .formula.vba .s { color: var(--amber); font-weight: 600; }
+    .sp { color: var(--amber); font-weight: 700; }
+    .mono { font-family: "Courier New", monospace; }
+    /* ---- Ajouts article jours ouvrés ---- */
+    .article-body tr.row-key td { background: rgba(0,200,160,.1); color: var(--white); font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.6rem 0; }
+    .stat { background: var(--card-bg); border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 1.1rem; text-align: center; }
+    .stat.on { border-color: var(--teal); background: rgba(0,200,160,.08); }
+    .stat-big { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--white); }
+    .stat.on .stat-big { color: var(--teal); }
+    .stat small { display: block; color: var(--muted); font-size: .8rem; margin-top: .3rem; line-height: 1.4; }
+    .cal { background: var(--card-bg); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 1.1rem; margin: 1.6rem 0; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; }
+    .cal .h { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: center; color: var(--muted); padding-bottom: .2rem; }
+    .cal .d { min-height: 58px; border-radius: 10px; padding: .35rem .45rem; border: 1px solid transparent; }
+    .cal .d b { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; }
+    .cal .d i { display: block; font-style: normal; font-size: .75rem; line-height: 1.2; margin-top: .15rem; }
+    .cal .e { background: transparent; }
+    .cal .w { background: rgba(0,200,160,.12); border-color: rgba(0,200,160,.3); }
+    .cal .s { background: rgba(245,166,35,.14); border-color: rgba(245,166,35,.4); color: var(--amber); }
+    .cal .u { background: rgba(255,255,255,.03); color: rgba(194,207,224,.75); }
+    .cal .f { background: rgba(255,99,99,.15); border-color: rgba(255,99,99,.45); color: #ff9d9d; }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .9rem; font-size: .8rem; color: var(--muted); }
+    .cal-legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+    .lg-w::before { background: rgba(0,200,160,.5); } .lg-s::before { background: var(--amber); } .lg-f::before { background: #ff8a8a; } .lg-u::before { background: rgba(255,255,255,.15); }
+    @media (max-width: 600px) { .stats { grid-template-columns: 1fr; } .cal .d { min-height: 42px; } .cal .d i { display: none; } }
     .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--teal); color: var(--navy); padding: .7rem 1.2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
     .skip-link:focus { top: 1rem; }
     @media (max-width: 600px) { code { white-space: normal; overflow-wrap: anywhere; } }
+    /* ---- Ajouts décembre 2026 : téléchargements, FAQ, notes ---- */
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .9rem; margin: 1.6rem 0 2rem; }
+    .dl-card { display: flex; align-items: center; gap: .9rem; text-decoration: none; background: var(--card-bg); border: 1px solid rgba(0,200,160,.3); border-radius: 16px; padding: 1rem 1.2rem; color: var(--white); transition: border-color .2s, background .2s; }
+    .dl-card:hover { border-color: var(--teal); background: rgba(0,200,160,.08); }
+    .dl-card strong { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; }
+    .dl-card small { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; overflow-wrap: anywhere; }
+    .dl-ico { font-size: 1.6rem; flex-shrink: 0; }
+    .dl-alt { border-color: rgba(245,166,35,.35); }
+    .inline-link { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-item { background: var(--card-bg); border: 1px solid rgba(255,255,255,.09); border-radius: 14px; margin-bottom: .7rem; }
+    .faq-item summary { cursor: pointer; padding: 1rem 1.2rem; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: .98rem; }
+    .faq-item p { padding: 0 1.2rem 1rem; margin: 0; }
+    .src-note { font-size: .85rem !important; }
+    .formula code { font-size: .92rem; line-height: 1.7; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .85rem; }
+    .footer-nav a { color: var(--teal); text-decoration: none; padding: .3rem 0; }
+    .footer-nav a:hover { text-decoration: underline; }
+    @media (max-width: 600px) { .formula code { white-space: pre-wrap; overflow-wrap: anywhere; } }
   </style>
   <script type="application/ld+json">
 {
@@ -248,19 +360,20 @@
       "@type": "BlogPosting",
       "@id": "https://www.mentor-numerik.fr/blog/tableaux-croises-dynamiques-excel.html#article",
       "headline": "Tableau croisé dynamique : analysez 5 000 lignes en 10 secondes dans Excel",
-      "description": "Créez votre premier tableau croisé dynamique en 4 étapes : préparation des données, zones, calculs, segments. Les 3 erreurs à éviter. Par Mentor Numerik, centre agréé ENI.",
+      "description": "Créez un tableau croisé dynamique Excel en 4 étapes : données, zones, calculs, dates groupées, segments. Schémas, vidéo et exercice à télécharger.",
       "inLanguage": "fr-FR",
       "datePublished": "2026-07-12",
-      "dateModified": "2026-07-12",
-      "wordCount": 845,
+      "dateModified": "2026-12-29",
       "articleSection": "Astuces Excel",
       "keywords": "tableau croisé dynamique Excel, TCD, segments Excel, analyse de données Excel",
-      "image": "https://www.mentor-numerik.fr/images/logo-mentor.png",
+      "image": "https://www.mentor-numerik.fr/images/blog/tableau-croise-dynamique-excel.jpg",
       "author": {
         "@type": "Person",
         "@id": "https://www.mentor-numerik.fr/#fathi-bendjebbour",
         "name": "Fathi Bendjebbour",
-        "sameAs": ["https://www.linkedin.com/in/fathi-b-555b62221/"],
+        "sameAs": [
+          "https://www.linkedin.com/in/fathi-b-555b62221/"
+        ],
         "jobTitle": "Formateur Excel certifié ENI",
         "image": "https://www.mentor-numerik.fr/images/fathi-bendjebbour-formateur-excel.png",
         "worksFor": {
@@ -304,6 +417,43 @@
           "item": "https://www.mentor-numerik.fr/blog/tableaux-croises-dynamiques-excel.html"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre un tableau croisé dynamique et un tableau structuré ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le tableau structuré (Ctrl + L) contient vos données, ligne par ligne. Le tableau croisé dynamique les résume. Le premier est la source idéale du second."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi mon tableau croisé dynamique ne se met-il pas à jour ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Par défaut, il ne se recalcule pas à chaque saisie. Clic droit > Actualiser. Pour le faire à chaque ouverture : clic droit > Options du tableau croisé dynamique > Données > Actualiser les données lors de l'ouverture du fichier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi Excel affiche-t-il « Nombre de » au lieu de « Somme de » ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La colonne contient au moins une cellule vide ou un nombre stocké en texte. Corrigez la source, puis changez le calcul avec Synthétiser les valeurs par > Somme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on créer un tableau croisé dynamique dans Excel en ligne ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. La version web permet de créer un TCD et de le modifier. Certaines options avancées restent réservées à l'application de bureau."
+          }
+        }
+      ]
     }
   ]
 }
@@ -342,31 +492,38 @@
   <div class="article-hero-bg"></div>
   <div class="article-hero-content">
     <span class="post-cat">Astuce Excel · Analyse de données</span>
-    <h1>Tableau croisé dynamique : analysez 5 000 lignes en 10 secondes dans <span class="accent">Excel</span></h1>
-    <div class="article-meta">12 juillet 2026 · 8 min de lecture · Par Fathi Bendjebbour</div>
+    <h1>Tableau croisé dynamique : analysez 5 000 lignes en 10 secondes dans <span class="accent">Excel</span></h1>
+    <div class="article-meta">Mis à jour le 29 décembre 2026 · 10 min de lecture · Par Fathi Bendjebbour · 📥 Exercice à télécharger</div>
   </div>
 </header>
 
 <article>
   <div class="article-body">
 
-    <p>Vous passez des heures à trier, filtrer et additionner vos données ? Le <strong>tableau croisé dynamique</strong> (TCD) fait ce travail en quelques secondes. C'est l'outil d'analyse le plus puissant d'Excel, un incontournable des postes de gestion et de reporting — et contrairement à sa réputation, il est simple à prendre en main.</p>
+    <p>Vous passez des heures à trier, filtrer et additionner vos données ? Le <strong>tableau croisé dynamique</strong> (TCD) fait ce travail en quelques secondes. C'est l'outil d'analyse le plus puissant d'Excel, un incontournable des postes de gestion et de reporting — et contrairement à sa réputation, il est simple à prendre en main.</p>
 
-    <h2>Qu'est-ce qu'un tableau croisé dynamique ?</h2>
+    <div class="dl-grid">
+      <a class="dl-card" href="../doc/blog/Exercice_TCD_Ventes_2025.xlsx" download><span class="dl-ico">📊</span><span><strong>Le fichier d'exercice</strong><small>440 commandes, prêtes à analyser</small></span></a>
+      <a class="dl-card" href="#exercice"><span class="dl-ico">🎯</span><span><strong>L'énoncé et les résultats</strong><small>5 étapes, de la plus simple à la plus complète</small></span></a>
+    </div>
+
+    <h2>Qu'est-ce qu'un tableau croisé dynamique ?</h2>
 
     <p>Un TCD résume un grand tableau de données en un rapport synthétique. Il croise deux dimensions — par exemple les ventes par commercial <strong>et</strong> par mois — sans écrire une seule formule.</p>
 
-    <p>Concrètement : vous avez 5 000 lignes de ventes et vous voulez le chiffre d'affaires par région et par trimestre. Sans TCD, il faudrait des dizaines de formules <code>SOMME.SI.ENS</code>. Avec un TCD : <strong>4 clics, 10 secondes</strong>.</p>
+    <p>Concrètement : vous avez 5 000 lignes de ventes et vous voulez le chiffre d'affaires par région et par trimestre. Sans TCD, il faudrait des dizaines de formules <code>SOMME.SI.ENS</code>. Avec un TCD : <strong>4 clics, 10 secondes</strong>.</p>
 
-    <h2>Avant de commencer : préparez vos données</h2>
+    <h2>Avant de commencer : préparez vos données</h2>
 
-    <p>Un TCD exige une source propre. Trois règles :</p>
+    <p>Un TCD exige une source propre. Trois règles :</p>
 
     <ol>
       <li><strong>Une ligne d'en-têtes unique</strong>, sans cellules fusionnées.</li>
-      <li><strong>Une donnée par colonne</strong> : la date dans une colonne, le montant dans une autre.</li>
+      <li><strong>Une donnée par colonne</strong> : la date dans une colonne, le montant dans une autre.</li>
       <li><strong>Aucune ligne ou colonne vide</strong> au milieu du tableau.</li>
     </ol>
+
+    <figure class="article-figure"><img src="../images/blog/tcd-source-propre.webp" alt="Comparaison d'une source inexploitable, avec cellules fusionnées et sous-totaux, et d'une source exploitable avec une seule ligne d'en-tête" width="1400" height="747" loading="lazy" /><figcaption>À gauche, une source qui bloque le TCD. À droite, une source prête à l'emploi.</figcaption></figure>
 
     <div class="encadre">
       <div class="encadre-tag">💡 Astuce gain de temps</div>
@@ -376,10 +533,10 @@
     <h2>Créer votre premier TCD en 4 étapes</h2>
 
     <h3>Étape 1 — Insérer le TCD</h3>
-    <p>Cliquez dans votre tableau, puis <strong>Insertion &gt; Tableau croisé dynamique</strong>. Excel sélectionne la plage automatiquement. Validez : le TCD se crée dans une nouvelle feuille.</p>
+    <p>Cliquez dans votre tableau, puis <strong>Insertion &gt; Tableau croisé dynamique</strong>. Excel sélectionne la plage automatiquement. Validez : le TCD se crée dans une nouvelle feuille.</p>
 
     <h3>Étape 2 — Comprendre les 4 zones</h3>
-    <p>Le panneau de droite contient vos champs (les colonnes de votre tableau) et 4 zones :</p>
+    <p>Le panneau de droite contient vos champs (les colonnes de votre tableau) et 4 zones :</p>
     <ul>
       <li><strong>Lignes</strong> — ce que vous voulez voir verticalement (ex. les régions).</li>
       <li><strong>Colonnes</strong> — la deuxième dimension d'analyse (ex. les trimestres).</li>
@@ -387,22 +544,47 @@
       <li><strong>Filtres</strong> — pour restreindre l'analyse (ex. une année précise).</li>
     </ul>
 
+    <figure class="article-figure"><img src="../images/blog/tcd-champs-et-zones.webp" alt="Volet Champs de tableau croisé dynamique avec les zones Filtres, Colonnes, Lignes et Valeurs, et le tableau obtenu" width="1400" height="747" loading="lazy" /><figcaption>Chaque champ posé dans une zone modifie aussitôt le tableau.</figcaption></figure>
+
     <h3>Étape 3 — Glisser-déposer les champs</h3>
-    <p>Faites glisser « Région » dans <strong>Lignes</strong>, « Date » dans <strong>Colonnes</strong>, « Montant » dans <strong>Valeurs</strong>. C'est terminé : votre synthèse est là.</p>
+    <p>Faites glisser « Région » dans <strong>Lignes</strong>, « Date » dans <strong>Colonnes</strong>, « Montant » dans <strong>Valeurs</strong>. C'est terminé : votre synthèse est là.</p>
 
     <h3>Étape 4 — Choisir le bon calcul</h3>
-    <p>Par défaut, Excel affiche une somme. Clic droit sur une valeur &gt; <strong>Synthétiser les valeurs par</strong> : moyenne, nombre, maximum, pourcentage du total… Le même TCD répond à des questions différentes.</p>
+    <p>Par défaut, Excel affiche une somme. Clic droit sur une valeur &gt; <strong>Synthétiser les valeurs par</strong> : moyenne, nombre, maximum, pourcentage du total… Le même TCD répond à des questions différentes.</p>
+
+    <p>Pour afficher des pourcentages sans formule : clic droit &gt; <strong>Afficher les valeurs</strong> &gt; <strong>% du total général</strong>. Sur notre fichier d'exercice, on voit d'un coup d'œil que l'Île-de-France pèse un tiers du chiffre d'affaires :</p>
+
+    <div class="table-scroll">
+      <table>
+        <tr><th>Région</th><th>Somme de Montant HT</th><th>% du total</th></tr>
+        <tr><td>Île-de-France</td><td>293 835,80 €</td><td>33,9 %</td></tr>
+        <tr><td>Ouest</td><td>170 511,04 €</td><td>19,7 %</td></tr>
+        <tr><td>Nord</td><td>150 769,08 €</td><td>17,4 %</td></tr>
+        <tr><td>Sud</td><td>130 402,60 €</td><td>15,1 %</td></tr>
+        <tr><td>Est</td><td>120 869,88 €</td><td>14,0 %</td></tr>
+        <tr class="row-key"><td>Total général</td><td>866 388,40 €</td><td>100 %</td></tr>
+      </table>
+    </div>
 
     <h2>3 fonctions qui changent tout</h2>
 
     <h3>Le groupement de dates</h3>
-    <p>Excel regroupe vos dates en mois, trimestres ou années automatiquement. Clic droit sur une date &gt; <strong>Grouper</strong>. Fini les colonnes « Mois » calculées à la main.</p>
+    <p>Excel regroupe vos dates en mois, trimestres ou années automatiquement. Clic droit sur une date &gt; <strong>Grouper</strong>. Fini les colonnes « Mois » calculées à la main.</p>
+
+    <div class="video-wrap" id="video-wrap" data-yt="C3hLfN_QI9g">
+      <button class="video-facade" type="button">
+        <span class="video-play" aria-hidden="true">▶</span>
+        <span class="video-title">Grouper des dates par mois dans un TCD (Excel en ligne)</span>
+        <span class="video-note">Cliquez pour charger la vidéo depuis YouTube</span>
+      </button>
+    </div>
+    <p class="src-note">Tuto Mentor Numerik · 6 min. <a class="inline-link" href="https://www.youtube.com/watch?v=C3hLfN_QI9g" target="_blank" rel="noopener">Voir sur YouTube</a></p>
 
     <h3>Les segments (slicers)</h3>
-    <p><strong>Insertion &gt; Segment</strong> : des boutons de filtre visuels et cliquables. Idéal pour un tableau de bord partagé avec des collègues qui ne maîtrisent pas Excel.</p>
+    <p><strong>Insertion &gt; Segment</strong> : des boutons de filtre visuels et cliquables. Idéal pour un tableau de bord partagé avec des collègues qui ne maîtrisent pas Excel.</p>
 
     <h3>L'actualisation</h3>
-    <p>Vos données sources changent ? Clic droit dans le TCD &gt; <strong>Actualiser</strong>. Le rapport se met à jour instantanément. Un seul TCD bien construit remplace des dizaines de rapports manuels.</p>
+    <p>Vos données sources changent ? Clic droit dans le TCD &gt; <strong>Actualiser</strong>. Le rapport se met à jour instantanément. Un seul TCD bien construit remplace des dizaines de rapports manuels.</p>
 
     <h2>Les 3 erreurs à éviter</h2>
 
@@ -411,28 +593,55 @@
         <tr><th>Erreur</th><th>Conséquence</th><th>Solution</th></tr>
         <tr><td>Données sales (cellules fusionnées, sous-totaux dans la source)</td><td>Résultats faux ou incomplets</td><td>Nettoyer la source, une donnée par cellule</td></tr>
         <tr><td>Oublier d'actualiser</td><td>Rapport obsolète lu comme à jour</td><td>Clic droit &gt; Actualiser avant toute lecture</td></tr>
-        <tr><td>« Nombre » au lieu de « Somme »</td><td>Excel compte les lignes au lieu d'additionner</td><td>Vérifier le type de calcul ; chasser les cellules texte dans la colonne des montants</td></tr>
+        <tr><td>« Nombre » au lieu de « Somme »</td><td>Excel compte les lignes au lieu d'additionner</td><td>Vérifier le type de calcul ; chasser les cellules texte dans la colonne des montants</td></tr>
       </table>
     </div>
 
     <div class="encadre">
       <div class="encadre-tag">🏅 Astuce certification ENI</div>
-      <p>Les TCD figurent au programme de l'épreuve RS7536, où les cas pratiques pèsent 7 fois plus lourd que les questions QCM. Les sujets de niveau Avancé (score 701–1000) demandent régulièrement de créer un TCD, de grouper des dates et de modifier le type de calcul. Entraînez-vous sur ces trois manipulations : elles rapportent des points rapidement.</p>
+      <p>Les TCD figurent au programme de l'épreuve RS7536, où les cas pratiques pèsent 7 fois plus lourd que les questions QCM. Les sujets de niveau Avancé (score 701–1000) demandent régulièrement de créer un TCD, de grouper des dates et de modifier le type de calcul. Entraînez-vous sur ces trois manipulations : elles rapportent des points rapidement.</p>
     </div>
+
+    <h2 id="exercice">À vous de jouer : analysez 440 commandes</h2>
+
+    <p>Le fichier contient les ventes 2025 d'une entreprise fictive de mobilier et d'équipement de bureau. Créez chaque TCD sur une nouvelle feuille, puis comparez :</p>
+
+    <div class="table-scroll">
+      <table>
+        <tr><th>Étape</th><th>Réglage</th><th>Résultat attendu</th></tr>
+        <tr><td>1. Premier TCD</td><td>Région en Lignes, Montant HT en Valeurs</td><td>Total : 866 388,40 €</td></tr>
+        <tr><td>2. Croiser</td><td>Ajouter Catégorie en Colonnes</td><td>Île-de-France / Informatique : 119 002,56 €</td></tr>
+        <tr><td>3. Grouper les dates</td><td>Date en Lignes, groupée par trimestres et mois</td><td>Meilleur trimestre : T2, 249 891,44 €</td></tr>
+        <tr><td>4. Filtrer</td><td>Segment sur Canal de vente</td><td>Web : 403 669,00 €, soit 46,6 % du total</td></tr>
+        <tr><td>5. Compter</td><td>Catégorie en Lignes, nombre de commandes et montant</td><td>Fournitures : 111 commandes, mais 7,5 % du chiffre d'affaires</td></tr>
+      </table>
+    </div>
+
+    <div class="dl-grid">
+      <a class="dl-card" href="../doc/blog/Exercice_TCD_Ventes_2025.xlsx" download><span class="dl-ico">📊</span><span><strong>Télécharger l'exercice</strong><small>Exercice_TCD_Ventes_2025.xlsx</small></span></a>
+    </div>
+
+    <h2>Questions fréquentes</h2>
+    <details class="faq-item"><summary>Quelle différence entre un tableau croisé dynamique et un tableau structuré ?</summary><p>Le tableau structuré (<code>Ctrl + L</code>) contient vos données, ligne par ligne. Le tableau croisé dynamique les résume. Le premier est la source idéale du second.</p></details>
+    <details class="faq-item"><summary>Pourquoi mon tableau croisé dynamique ne se met-il pas à jour ?</summary><p>Par défaut, il ne se recalcule pas à chaque saisie. Clic droit &gt; Actualiser. Pour le faire à chaque ouverture : clic droit &gt; Options du tableau croisé dynamique &gt; Données &gt; Actualiser les données lors de l'ouverture du fichier.</p></details>
+    <details class="faq-item"><summary>Pourquoi Excel affiche-t-il « Nombre de » au lieu de « Somme de » ?</summary><p>La colonne contient au moins une cellule vide ou un nombre stocké en texte. Corrigez la source, puis changez le calcul avec Synthétiser les valeurs par &gt; Somme.</p></details>
+    <details class="faq-item"><summary>Peut-on créer un tableau croisé dynamique dans Excel en ligne ?</summary><p>Oui. La version web permet de créer un TCD et de le modifier. Certaines options avancées restent réservées à l'application de bureau.</p></details>
 
     <h2>À retenir</h2>
 
     <ol>
-      <li>Source propre : en-têtes uniques, pas de cellules fusionnées, pas de lignes vides.</li>
+      <li>Source propre : en-têtes uniques, pas de cellules fusionnées, pas de lignes vides.</li>
       <li><code>Ctrl + L</code> pour un tableau structuré qui alimente le TCD automatiquement.</li>
-      <li>4 zones : Lignes, Colonnes, Valeurs, Filtres — tout se fait par glisser-déposer.</li>
+      <li>4 zones : Lignes, Colonnes, Valeurs, Filtres — tout se fait par glisser-déposer.</li>
       <li>Clic droit &gt; <strong>Grouper</strong> pour analyser par mois, trimestre ou année.</li>
       <li><strong>Actualiser</strong> systématiquement avant de lire les chiffres.</li>
     </ol>
 
+    <p>Continuez avec la <a href="liste-deroulante-excel.html" class="inline-link">liste déroulante</a> pour fiabiliser votre source, ou <a href="recherchev-excel-guide.html" class="inline-link">RECHERCHEV</a> pour la compléter depuis un autre fichier.</p>
+
     <!-- Boutons de partage : aucun réglage à faire, les URLs sont générées automatiquement -->
     <div class="share-bar">
-      <span class="share-label">Partager cet article :</span>
+      <span class="share-label">Partager cet article :</span>
       <a class="share-btn" data-share="linkedin" href="#" aria-label="Partager sur LinkedIn" title="LinkedIn">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.27c-.97 0-1.75-.79-1.75-1.76s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.76-1.75 1.76zm13.5 12.27h-3v-5.6c0-3.37-4-3.11-4 0v5.6h-3v-11h3v1.77c1.4-2.59 7-2.78 7 2.48v6.75z"/></svg>
       </a>
@@ -453,8 +662,8 @@
 
     <div class="article-cta">
       <h2>Maîtrisez les TCD, RECHERCHEV et bien plus</h2>
-      <p>Formation Excel 100 % distanciel · Certification ENI RS7536 incluse · Suivi personnalisé · Bilan gratuit, réponse sous 24h.</p>
-      <a href="../index.html#formations" class="btn-primary">Voir les formations</a>
+      <p>Formation Excel 100 % distanciel · Certification ENI RS7536 incluse · Suivi personnalisé · Bilan gratuit, réponse sous 24h.</p>
+      <a href="../formation-excel-avance.html" class="btn-primary">Voir la formation Excel avancé</a>
       <a href="../questionnaire.html" class="btn-ghost">Se préinscrire</a>
     </div>
 
@@ -472,6 +681,11 @@
     <div class="footer-info">
       <div class="name">MENTOR <span>NUMERIK</span></div>
       <small>Organisme de formation bureautique · Certification ENI</small>
+    </div>
+    <div class="footer-nav" role="navigation" aria-label="Formations et certification">
+      <a href="../formation-excel-debutant.html">Formation Excel débutant</a>
+      <a href="../formation-excel-avance.html">Formation Excel avancé</a>
+      <a href="../certification-eni-excel.html">Certification ENI Excel</a>
     </div>
   </div>
   <div class="footer-legal">
@@ -525,6 +739,18 @@
     } catch (err) {
       prompt('Copiez le lien :', location.href);
     }
+  });
+
+  // Vidéo : chargée depuis YouTube uniquement au clic (RGPD)
+  const vw = document.getElementById('video-wrap');
+  vw.querySelector('.video-facade').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + vw.dataset.yt + '?autoplay=1&rel=0';
+    f.title = "Grouper des dates par mois dans un TCD (Excel en ligne)";
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    vw.innerHTML = '';
+    vw.appendChild(f);
   });
 </script>
 </body>
