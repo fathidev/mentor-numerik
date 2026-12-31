@@ -1,0 +1,10 @@
+/* Animation des boutons « Bilan gratuit » (déclenchée par /js/bilan.js) */
+@keyframes bilan-halo {
+  0%   { box-shadow: 0 0 0 0 rgba(0,200,160,.65); transform: scale(1); }
+  25%  { transform: scale(1.05); }
+  70%  { box-shadow: 0 0 0 16px rgba(0,200,160,0); transform: scale(1); }
+  100% { box-shadow: 0 0 0 0 rgba(0,200,160,0); transform: scale(1); }
+}
+.bilan-anime { animation: bilan-halo 1.5s ease-out 2; }
+.bilan-anime:hover, .bilan-anime:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .bilan-anime { animation: none; } }
