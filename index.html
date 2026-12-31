@@ -409,7 +409,7 @@
     <li><a href="#faq">FAQ</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="questionnaire.html">Se préinscrire</a></li>
-    <li><a href="#contact" class="nav-cta js-open-contact">Nous contacter</a></li>
+    <li><a href="#contact" class="nav-cta js-open-contact" data-bilan>Bilan gratuit</a></li>
   </ul>
 </nav>
 </header>
@@ -433,8 +433,8 @@
       <span>dès <b class="amber">150 €</b> de reste à charge avec votre <strong style="color:var(--amber)">CPF</strong></span>
     </div>
     <div class="hero-actions">
-      <a href="#formations" class="btn-primary">Voir les formations</a>
-      <a href="#contact" class="btn-ghost js-open-contact">Bilan gratuit →</a>
+      <a href="#contact" class="btn-primary js-open-contact" data-bilan>Demander mon bilan gratuit</a>
+      <a href="#formations" class="btn-ghost">Voir les formations</a>
       <a href="doc/2026-mentor-numerik-plaquette-excel-eni-rs7536.pdf" download="2026-mentor-numerik-plaquette-excel-eni-rs7536.pdf" class="btn-download" aria-label="Télécharger la plaquette descriptive de la formation au format PDF">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Télécharger la plaquette (PDF)
@@ -640,7 +640,7 @@
       <p>Un échange de 15 minutes suffit pour situer votre niveau, choisir le bon parcours et chiffrer votre reste à charge exact. C’est gratuit et sans engagement.</p>
     </div>
     <div class="cta-band-actions">
-      <a href="#contact" class="btn-primary js-open-contact">Demander un bilan gratuit</a>
+      <a href="#contact" class="btn-primary js-open-contact" data-bilan>Demander mon bilan gratuit</a>
       <a href="tel:+33647392284" class="btn-ghost">06 47 39 22 84</a>
     </div>
   </div>
@@ -816,7 +816,7 @@
       <p>Dites-nous où vous en êtes avec Excel : nous vous répondons sous 24h avec un parcours, un calendrier et le montant exact qui restera à votre charge.</p>
     </div>
     <div class="cta-band-actions">
-      <a href="#contact" class="btn-primary js-open-contact">Je veux des informations</a>
+      <a href="#contact" class="btn-primary js-open-contact" data-bilan>Demander mon bilan gratuit</a>
       <a href="questionnaire.html" class="btn-ghost">Me préinscrire →</a>
     </div>
   </div>
@@ -1279,16 +1279,16 @@
 </div>
 </footer><script>(function(){var y=document.getElementById("footer-year");if(y)y.textContent=new Date().getFullYear();})();</script>
 <div class="sticky-cta">
-  <a href="#contact" class="sc-main js-open-contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Demander une info</a>
+  <a href="#contact" class="sc-main js-open-contact" data-bilan><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Mon bilan gratuit</a>
   <a href="tel:+33647392284" class="sc-tel" aria-label="Appeler le 06 47 39 22 84"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Appeler</a>
 </div>
 <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal">
     <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
     <div id="modal-form-zone">
-      <div class="modal-tag">Demande de renseignements</div>
+      <div class="modal-tag" id="modal-tag">Demande de renseignements</div>
       <h3 id="modal-title">Une question ? Écrivez-nous</h3>
-      <p class="modal-sub">Réponse sous 24h, du lundi au samedi. Pour une demande de préinscription complète, utilisez plutôt le <a href="questionnaire.html" style="color:var(--teal);font-weight:700;text-decoration:none">questionnaire en ligne</a>.</p>
+      <p class="modal-sub" id="modal-sub">Réponse sous 24h, du lundi au samedi. Pour une demande de préinscription complète, utilisez plutôt le <a href="questionnaire.html" style="color:var(--teal);font-weight:700;text-decoration:none">questionnaire en ligne</a>.</p>
       <form id="mform" novalidate>
         <div class="mgrid2">
           <div>
@@ -1312,7 +1312,7 @@
           <option>Formation pour mon entreprise / mes salariés</option>
           <option>Autre demande</option>
         </select>
-        <label class="mq" for="m-message">Votre message <span class="mreq">*</span></label>
+        <label class="mq" for="m-message" id="m-message-label">Votre message <span class="mreq">*</span></label>
         <textarea id="m-message" required placeholder="Décrivez votre besoin en quelques lignes…"></textarea>
         <label class="mconsent">
           <input type="checkbox" id="m-consent" required>
@@ -1351,7 +1351,25 @@
   const overlay = document.getElementById('contact-modal');
   const mErr = document.getElementById('m-err');
   let lastFocus = null;
-  function openModal(){
+  // La même fenêtre sert aux questions et aux demandes de bilan (liens data-bilan ou adresse /#bilan)
+  let modeBilan = false;
+  const champsMode = ['modal-tag', 'modal-title', 'modal-sub', 'm-message-label', 'm-submit'].map(id => document.getElementById(id));
+  const textesQuestion = champsMode.map(el => el.innerHTML);
+  const textesBilan = [
+    'Bilan gratuit · 15 minutes',
+    'Demander mon bilan gratuit',
+    'Un échange pour situer votre niveau, choisir le bon parcours et chiffrer votre reste à charge. Sans engagement, réponse sous 24h, du lundi au samedi.',
+    'Votre besoin ou vos disponibilités (facultatif)',
+    'Demander mon bilan gratuit'
+  ];
+  function setMode(bilan){
+    modeBilan = bilan;
+    champsMode.forEach((el, i) => { el.innerHTML = (bilan ? textesBilan : textesQuestion)[i]; });
+    document.getElementById('m-message').required = !bilan;
+    mErr.classList.remove('show');
+  }
+  function openModal(bilan){
+    setMode(bilan === true);
     lastFocus = document.activeElement;
     overlay.classList.add('open');
     document.body.classList.add('modal-locked');
@@ -1364,8 +1382,11 @@
     if (lastFocus) lastFocus.focus();
   }
   document.querySelectorAll('.js-open-contact').forEach(a =>
-    a.addEventListener('click', e => { e.preventDefault(); openModal(); })
+    a.addEventListener('click', e => { e.preventDefault(); openModal(a.hasAttribute('data-bilan')); })
   );
+  const ouvrirSiBilan = () => { if (location.hash === '#bilan') openModal(true); };
+  window.addEventListener('hashchange', ouvrirSiBilan);
+  ouvrirSiBilan();
   document.getElementById('modal-close').addEventListener('click', closeModal);
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
   document.addEventListener('keydown', e => {
@@ -1388,7 +1409,8 @@
     const email = document.getElementById('m-email').value.trim();
     const tel = document.getElementById('m-tel').value.trim();
     const sujet = document.getElementById('m-sujet').value;
-    const message = document.getElementById('m-message').value.trim();
+    const saisie = document.getElementById('m-message').value.trim();
+    const message = modeBilan ? ('Demande de bilan gratuit (15 minutes). ' + saisie).trim() : saisie;
     const manquants = [], aCorriger = [];
     const controle = (id, invalide, libelle) => {
       const champ = document.getElementById(id);
@@ -1427,7 +1449,7 @@
       mErr.textContent = "L'envoi a échoué. Réessayez, ou contactez-nous au 06 47 39 22 84.";
       mErr.classList.add('show');
       sbtn.disabled = false;
-      sbtn.textContent = 'Envoyer ma demande';
+      sbtn.textContent = modeBilan ? textesBilan[4] : 'Envoyer ma demande';
     }
   });
 
